@@ -6,13 +6,25 @@ Open items that aren't today's work but mustn't get lost. Newest at the bottom.
 - [x] **Point the site's home at it.** Done Nov 3 2026: the front page is **The Bar** (`bar/`), and `src/site.json` points there, so the site's front door and every `href="@home"` link go to it. Maker's Mark has its own "← Back to The Bar" now.
 - [x] **"← Back to the bottle" on shared hubs (Fermentation).** It now says where it actually goes ("Back to The Founder's Gamble", "Back to Maker's Mark"); each page notes its name for the visit (sessionStorage). Opened fresh, it still says "Back to the bottle" and goes to `@home`. Now that The Bar is home, the fallback reads "← Back to The Bar". *(Philip, Oct 27 and 31 2026)*
 
+## Claude's words on the site that Philip hasn't approved
+Philip, Nov 28 2026: "keep track of where your words are that I haven't approved, but those seem like perfectly good placeholders now in pretty low impact places." Take a line off this list when Philip approves or rewrites it.
+- **The Bar** (`bar/`): the lines Claude added around Philip's copy.
+- **The Spirits List** (`spirits-list/`): everything but the name.
+- **Spirits 101** (`spirits-101/`): the big line, the line under it, and the Spirits List callout; and (Nov 28) "How every spirit gets made" and the line above the three front doors.
+- **Cocktail Basics and How-To's** (`cocktails-how-to/`): "So what do you want to learn?" and the Cocktail Menu callout.
+- **Maker's Mark / The Bartender's Perspective** (`makers-mark/bartender/`): the recipe card's kicker, the how-to line after each step title, "→ The Cocktail Menu", and the "If you like Maker's" section.
+- **The Manhattan and the El Diablo**: the step captions under their step-by-step animations.
+- **Common Spirits Questions** (the footer on every page, `src/kit/questions.md`): "→ What is distillation, anyway??" (Nov 28).
+- **Distillation** (`distillation/`, Nov 28): the whole hub, on the preview branch `distillation-preview` until Philip reads it.
+
 ## Pages waiting to be built (they show as "Coming soon" now)
 - [x] **Margie Samuels: One of Whiskey's Most Iconic Women** (Maker's Mark door): built Oct 27 2026
 - [x] **The Wall Street Journal Article that Changed *Everything*** (Maker's Mark door): built Oct 29 2026
 - [ ] **Bourbon 101** (in Spirits 101; it's the page Door 1's "What IS bourbon, anyway" link was waiting for, so the link says Bourbon 101 now: Philip, Nov 20 2026)
 - [ ] **Spirits 101** (`spirits-101/`, opened Nov 20 2026): the hub is built; every lesson is coming soon. Whiskey 101, then Bourbon, Scotch, Irish Whiskey, Japanese Whisky and Canadian Whisky 101; Tequila / Mezcal, Gin, Vodka, Brandy / Cognac, Liqueur and Rum 101. Drawn by `tools/art/spirits101_scenes.py`; the Bar's door icon is in `front_scenes.py`.
 - [ ] **But how did HUMANS Harness Fermentation?** (the second fermentation story; the hub shows it as coming soon)
-- [ ] **Distillation hub**, built like the Fermentation hub, when we get there
+- [ ] **Distillation** (`distillation/`, Nov 28 2026): the hub is built like Fermentation's (art in `tools/art/distillation_scenes.py`); both of its stories are coming soon (working titles: "How Does a Still Work?" and "But who figured out DISTILLING?").
+- [ ] **Barrel Aging**: a door in the Spirits 101 hallway (Nov 28), coming soon. Spirits 101 is now the front door to Fermentation and Distillation too ("How every spirit gets made"); their Back links default to Spirits 101.
 - [x] **WSJ page, premium shelf: real bottle photos.** Philip sent Blanton's, Booker's, Knob Creek and Woodford Reserve, cut out and on the shelf Oct 29 2026.
 - [ ] **The Bartender's Perspective** (concept agreed Oct 30 2026). The bartender is Phil. Maker's Mark's is built (Oct 30, late) from Philip's copy: a shot of Maker's on its own, then a Whiskey Sour from the Cocktail Menu. Waiting on Philip: the lines Claude added (recipe card kicker, a how-to line after each step title, "→ The Cocktail Menu", and the "If you like Maker's" section kept from his earlier notes). The Old Fashioned build animation is parked in `tools/art/drafts/` for the Old Fashioned's own page.
   - **Title:** "The Bartender's Perspective:" in small type over the bottle's name, styled the way it is on the bottle's own page (`h1 .h1-lead` in the kit).

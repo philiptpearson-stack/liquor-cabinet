@@ -3,6 +3,7 @@
 # One line per line of text on the page, in order. Illustrations are not included.
 # The build refuses to publish the page if its words drift from this file.
 # Oct 28 2026: Short Version and opening as edited by Philip. Door names are Philip's.
+# Nov 28 2026: Spirits 101 is this hub's front door now (Philip), so Back goes there when you didn't come from a page ("← Back to Spirits 101").
 
 Fermentation.
 The Short Version
@@ -17,4 +18,4 @@ So where do you want to start?
 Fermentation in Pre-History
 But how did HUMANS Harness Fermentation?
 Coming soon
-← Back to The Bar
+← Back to Spirits 101

@@ -10,3 +10,9 @@
 .flow .doors.styles .door-icon{width:64px;height:64px}
 .doors.styles .door-label{font-size:.92rem}
 .doors.styles .stamp{font-size:.52rem;padding:.26rem .35rem .22rem}
+/* how every spirit gets made: Fermentation, Distillation and Barrel Aging, three across */
+.doors.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.doors.trio .door{min-height:0;padding:.7rem .4rem .8rem;gap:.35rem}
+.flow .doors.trio .door-icon{width:64px;height:64px}
+.doors.trio .door-label{font-size:.92rem}
+.doors.trio .stamp{font-size:.52rem;padding:.26rem .35rem .22rem}

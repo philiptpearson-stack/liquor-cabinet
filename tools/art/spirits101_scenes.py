@@ -10,6 +10,7 @@ from art import *
 from menu_art import bottle, glass, at, TWINKLE_CSS
 from bartender import bartender
 from front_scenes import backbar, counter, COUNTER
+import distillation_scenes   # the still and the barrel, for the front doors to Distillation and Barrel Aging
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 D = REPO / 'src/pages/spirits-101'
@@ -144,6 +145,9 @@ icons = {
     'liqueur-icon': at(38, 112, bottle('liqueur', '#d9822b', 'Orange'), 1.15) + at(80, 112, bottle('liqueur', '#6f9a3c', 'Herbal'), 1.05, 6)
                     + sparkle(100, 26, 5.5) + sparkle(16, 30, 4),
     'rum-icon': at(44, 112, bottle('spirit', '#6b3a1f', 'Rum'), 1.3) + at(90, 112, sugarcane(), 1.25),
+    # the hallway's front doors (Philip, Nov 28): Fermentation uses the crock from the kit; Distillation and Barrel Aging draw theirs here
+    'still-icon': distillation_scenes.ICONS['still-icon'](),
+    'barrel-icon': distillation_scenes.ICONS['barrel-icon'](),
 }
 (D / 'cast.svg').write_text('    <!-- Spirits 101: door icons -->\n' + ''.join(f'    <symbol id="{k}" viewBox="0 0 120 120">{v}</symbol>\n' for k, v in icons.items()))
 
@@ -183,5 +187,11 @@ scene = svg_view(backbar + board + phil + pointer + counter + lineup + books + a
                             '.doors.styles .door:nth-child(4){grid-column:2/span 2}\n'
                             '.flow .doors.styles .door-icon{width:64px;height:64px}\n'
                             '.doors.styles .door-label{font-size:.92rem}\n'
-                            '.doors.styles .stamp{font-size:.52rem;padding:.26rem .35rem .22rem}\n')
+                            '.doors.styles .stamp{font-size:.52rem;padding:.26rem .35rem .22rem}\n'
+                            '/* how every spirit gets made: Fermentation, Distillation and Barrel Aging, three across */\n'
+                            '.doors.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}\n'
+                            '.doors.trio .door{min-height:0;padding:.7rem .4rem .8rem;gap:.35rem}\n'
+                            '.flow .doors.trio .door-icon{width:64px;height:64px}\n'
+                            '.doors.trio .door-label{font-size:.92rem}\n'
+                            '.doors.trio .stamp{font-size:.52rem;padding:.26rem .35rem .22rem}\n')
 print('spirits 101 scenes written')
