@@ -15,7 +15,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - **Maker's Mark / The Bartender's Perspective** (`makers-mark/bartender/`): the recipe card's kicker, the how-to line after each step title, "→ The Cocktail Menu", and the "If you like Maker's" section.
 - **The Manhattan and the El Diablo**: the step captions under their step-by-step animations.
 - **Common Spirits Questions** (the footer on every page, `src/kit/questions.md`): "→ What is distillation, anyway??" (Nov 28).
-- **Distillation** (`distillation/`, Nov 28): the whole hub, on the preview branch `distillation-preview` until Philip reads it.
+- **Distillation** (`distillation/`, Nov 28): the whole hub (live; Philip: "Go!").
 
 ## Pages waiting to be built (they show as "Coming soon" now)
 - [x] **Margie Samuels: One of Whiskey's Most Iconic Women** (Maker's Mark door): built Oct 27 2026

@@ -2,7 +2,7 @@
 
 # One line per line of text on the page, in order. Illustrations are not included.
 # The build refuses to publish the page if its words drift from this file.
-# Nov 28 2026: CLAUDE'S DRAFT, waiting on Philip. Built like the Fermentation hub (Philip: "model it on the fermentation hub").
+# Nov 28 2026: Claude's, built like the Fermentation hub (Philip: "model it on the fermentation hub"); Philip said "Go!" (a placeholder, on TODO.md's list).
 # The door names are working titles. Facts: ethanol boils at about 173°F (78°C); the earliest written instructions for distilling
 # alcohol from wine are from Salerno, about 1150 (Forbes; gotrum.com's history of distillation); earlier alchemists may have done it in secret.
 
