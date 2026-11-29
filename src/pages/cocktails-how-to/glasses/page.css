@@ -1,0 +1,13 @@
+/* Cocktail Basics and How-To's / Which Glass Is Which? Written by tools/art/glasses_scenes.py; edit it there. */
+.twinkle{animation:twinkle 1.6s ease-in-out infinite}
+.twinkle.d2{animation-delay:-.55s}.twinkle.d3{animation-delay:-1.1s}
+@keyframes twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+/* a glass card: the recipe card, with the glass drawn in its top corner (as the Tools page) */
+.tool-card{display:flow-root;scroll-margin-top:5rem}
+.tool-pic{float:right;width:5.4rem;height:5.4rem;margin:.1rem -.2rem .2rem .5rem}
+.tool-card .rc-glass{line-height:28px}
+/* the drinks on our menu that go in it: little tags, each a link to its recipe */
+.glass-card .glass-on{margin-top:.7rem}
+.glass-drinks{list-style:none;margin:.35rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .4rem;clear:both}
+.glass-drinks a{display:inline-block;font:700 .84rem/1 var(--body);color:#3a2532;background:#f3e4d0;border-radius:999px;padding:.42rem .66rem;text-decoration:none;box-shadow:inset 0 0 0 1.5px #e2cdb2}
+.glass-drinks a:hover,.glass-drinks a:focus-visible{background:#ecd5b8}

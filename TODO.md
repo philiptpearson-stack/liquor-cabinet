@@ -17,6 +17,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - **Common Spirits Questions** (the footer on every page, `src/kit/questions.md`): "→ What is distillation, anyway??" (Nov 28).
 - **The Cocktail Menu's search** (`src/kit/kit.js`, Nov 28): when you list what's on hand, the line above the results ("You can make 1 drink, and 11 more are one ingredient away.") and the "You'd need:" under a drink that's one short.
 - **Distillation** (`distillation/`, Nov 28): the whole hub (live; Philip: "Go!").
+- **Which Glass Is Which?** (`cocktails-how-to/glasses/`, Nov 29, branch `glasses-preview`): the whole page and its door name (Philip's idea: "we should have a glasses page explaining all the different types of cocktail glasses"). Built by `tools/art/glasses_scenes.py`; the drinks under each glass come from the menu. Facts from memory, not yet checked: the Buena Vista and the Irish Coffee, the Mule's copper mug in the 1940s, the Hurricane named for its glass.
 
 ## Pages waiting to be built (they show as "Coming soon" now)
 - [x] **Margie Samuels: One of Whiskey's Most Iconic Women** (Maker's Mark door): built Oct 27 2026
