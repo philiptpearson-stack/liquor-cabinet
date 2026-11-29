@@ -16,6 +16,11 @@ for _d in (D, SL):
 
 # ---------------------------------------------------------------- the bar (the same bar as The Bartender's Perspective)
 COUNTER = 146
+OUT = []   # files to write: only when this script runs, not when another one imports its drawings (spirits101_scenes.py does)
+
+
+def write(path, text):
+    OUT.append((path, text))
 colors = ['#c98a3c', '#a0522d', '#7f9a6c', '#e6d3bd', '#b9792c', '#c0583c', '#e7f1fb', '#8a6a3c', '#c98a3c', '#7f9a6c', '#a0522d', '#d8c3a5', '#b9792c', '#c0583c']
 wall = wash('<rect x="0" y="0" width="400" height="236" fill="#6f5443"/><rect x="40" y="10" width="320" height="140" fill="#cfe0dc" opacity=".55"/>')
 shelf = lambda y: wash(f'<rect x="40" y="{y}" width="320" height="4" fill="#bfe3dc" opacity=".9"/>') + lines(f'<path d="M40 {y} H360 M40 {y + 4} H360" stroke="#6aa59a" stroke-width="1.6"/>', boil=False)
@@ -66,7 +71,7 @@ hello = (bubble(84, 28, 88, 42, (180, 66), ['Hi there!', "I'm Phil!"], 12.5, fir
 scene = svg_view(backbar + place(phil, 200, 206) + counter + shaker + sour + mystery + sp + hello,
                  "Phil, the bartender, waves hello from behind his bar and says: Hi there! I'm Phil! Then: How can I help YOU? On the bar: a shaker and a whiskey sour on one side, "
                  'and three bottles with question marks on their labels on the other', '72 22 258 166')
-(D / 'scenes' / 'bar.svg').write_text(scene + '\n')
+write(D / 'scenes' / 'bar.svg', scene + '\n')
 
 # ---------------------------------------------------------------- door icons (120 x 120)
 icons = {}
@@ -114,27 +119,27 @@ def card(face):
 icons['deal-icon'] = (at(56, 110, card(False), 1.45, -22) + at(58, 110, card(False), 1.45, -8) + at(62, 110, card(True), 1.45, 9)
                       + sparkle(100, 22, 6, 'twinkle') + sparkle(18, 40, 4.5, 'twinkle d2'))
 
-(D / 'cast.svg').write_text('    <!-- The Bar (front page): door icons -->\n' + ''.join(f'    <symbol id="{k}" viewBox="0 0 120 120">{v}</symbol>\n' for k, v in icons.items()))
+write(D / 'cast.svg', '    <!-- The Bar (front page): door icons -->\n' + ''.join(f'    <symbol id="{k}" viewBox="0 0 120 120">{v}</symbol>\n' for k, v in icons.items()))
 
 # ---------------------------------------------------------------- the Spirits List: the shelf, and a door per bottle
 # the Maker's Mark door shows the bottle itself (a photo in the review build): story.html places it with <!--scene:makers-door-->
 halo = wash('<ellipse cx="60" cy="74" rx="34" ry="42" fill="#f6e3a8" opacity=".6"/>')
-(SL / 'scenes' / 'makers-door.svg').write_text(f'<svg class="door-icon" viewBox="0 0 120 120" aria-hidden="true">{halo}{generic_bottle(60, 114, 1.5, swap="makers-bottle-sm")}'
+write(SL / 'scenes' / 'makers-door.svg', f'<svg class="door-icon" viewBox="0 0 120 120" aria-hidden="true">{halo}{generic_bottle(60, 114, 1.5, swap="makers-bottle-sm")}'
                                                f'{sparkle(98, 30, 6)}{sparkle(22, 50, 4.5)}</svg>\n')
-(SL / 'cast.svg').write_text('    <!-- The Spirits List: door icons -->\n' + f'    <symbol id="more-bottles-icon" viewBox="0 0 120 120">{more_bottles}</symbol>\n')
+write(SL / 'cast.svg', '    <!-- The Spirits List: door icons -->\n' + f'    <symbol id="more-bottles-icon" viewBox="0 0 120 120">{more_bottles}</symbol>\n')
 # the shelf: Maker's Mark in a little pool of light on the bar, the rest of the back bar still to be asked about
 glow = wash(f'<ellipse cx="200" cy="{COUNTER - 26}" rx="34" ry="44" fill="#f6e3a8" opacity=".6"/>')
 makers = generic_bottle(200, COUNTER, .95, swap='makers-bottle-sm')
 waiting = ''.join(at(x, COUNTER, bottle(shape, color, '?'), sc) for x, shape, color, sc in
                   ((116, 'wine', '#6b3326', .7), (146, 'tall', '#cfe6df', .72), (254, 'spirit', '#c98a3c', .7), (286, 'liqueur', '#b8621f', .74)))
 shelf_sp = sparkle(166, 70, 5.5, 'twinkle') + sparkle(236, 62, 5, 'twinkle d2') + sparkle(228, 116, 4, 'twinkle d3')
-(SL / 'scenes' / 'shelf.svg').write_text(svg_view(backbar + counter + glow + makers + waiting + shelf_sp,
+write(SL / 'scenes' / 'shelf.svg', svg_view(backbar + counter + glow + makers + waiting + shelf_sp,
                                                    "The back bar's shelves of bottles. On the bar in front, a bottle of Maker's Mark sits in a little pool of light, "
                                                    'with four more bottles beside it, question marks on their labels', '84 24 232 150') + '\n')
-(SL / 'page.css').write_text('/* The Spirits List: scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
+write(SL / 'page.css', '/* The Spirits List: scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
                              '.flow .doors .door-icon{width:96px;height:96px}.flow .doors .door.wide .door-icon{width:96px;height:96px}\n')
 
-(D / 'page.css').write_text('/* The Bar (front page): scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
+write(D / 'page.css', '/* The Bar (front page): scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
                             '.hi-wave{animation:hi-wave 1.3s ease-in-out infinite alternate}\n'
                             '@keyframes hi-wave{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}\n'
                             '/* the two speech bubbles: hello, then the question; they hold, then start again (8 s). Still frame: both. */\n'
@@ -144,4 +149,7 @@ shelf_sp = sparkle(166, 70, 5.5, 'twinkle') + sparkle(236, 62, 5, 'twinkle d2') 
                             '/* the front door: bigger pictures on the doors, like the Classics */\n'
                             '.flow .doors .door-icon{width:96px;height:96px}.flow .doors .door.wide .door-icon{width:96px;height:96px}\n'
                             '.flow .doors .door{min-height:10rem}\n')
-print('bar and spirits list scenes written')
+if __name__ == '__main__':
+    for path, text in OUT:
+        path.write_text(text)
+    print('bar and spirits list scenes written')

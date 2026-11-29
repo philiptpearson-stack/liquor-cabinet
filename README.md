@@ -53,4 +53,4 @@ python3 tools/build.py
 NODE_PATH=$(npm root -g) node tools/check.js
 ```
 
-`check.js` needs Playwright with Chromium. It reports script errors, broken images, sideways overflow at phone width, motion with scripts off, reduced motion, and the rewind picture/label sync, and saves a screenshot of every scene to `tools/shots/`.
+`check.js` needs Playwright with Chromium. It reports script errors, broken images, links that go nowhere (a missing page, or a missing #spot on one), sideways overflow at phone width, motion with scripts off, reduced motion, and the rewind picture/label sync, and saves a screenshot of every scene to `tools/shots/`.

@@ -327,6 +327,7 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:-.1rem;wi
 .result-icon{width:56px;height:56px;flex:none}
 .result b{display:block;font-family:var(--display);font-weight:400;font-size:1.12rem;line-height:1.15}
 .result small{display:block;margin-top:.15rem;font-size:.88rem;line-height:1.3;color:#6b5a62}
+.result .result-need{color:var(--accent);font-weight:800}   /* a drink one ingredient away: what you'd need */
 /* The Cocktail Menu / Old Fashioned: scene motion. Written by tools/art/menu_pages.py; edit it there. */
 .twinkle{animation:twinkle 1.6s ease-in-out infinite}
 .twinkle.d2{animation-delay:-.55s}.twinkle.d3{animation-delay:-1.1s}
@@ -641,7 +642,8 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:-.1rem;wi
       // one form for singular and plural, used on both the menu's words and the typed ones
       const stem = w => w.length < 4 || w === 'bitters' ? w : w.replace(/ies$/, 'y').replace(/(s|x|z|ch|sh|o)es$/, '$1').replace(/([^s])s$/, '$1');
       const split = t => norm(t).split(/[^a-z0-9%]+/).filter(Boolean).map(stem);
-      const skip = new Set(['and', 'or', 'with', 'a', 'an', 'the', 'of', 'some', 'any', 'bottle', 'got', 'have', 'i', 'ive', 'my', 'drink', 'cocktail', 'fresh'].map(stem));
+      const skip = new Set(['and', 'or', 'with', 'a', 'an', 'the', 'of', 'some', 'any', 'bottle', 'got', 'have', 'i', 'ive', 'my', 'drink', 'cocktail', 'fresh',
+        'something', 'anything', 'what', 'can', 'make', 'me', 'for', 'to', 'in', 'want', 'like', 'need', 'is', 'there', 'do', 'you', 'that', 'has', 'using', 'use', 'just', 'only', 'on', 'hand', 'also', 'plus', 'few', 'lot', 'lots'].map(stem));
       const items = JSON.parse(form.dataset.search).map(it => Object.assign(it, { name: split(it.n), all: split([it.n, it.i, it.k].join(' ')) }));
       const input = form.querySelector('input'), list = form.querySelector('.search-results'), count = form.querySelector('.search-count');
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -650,18 +652,83 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:-.1rem;wi
       // being typed also counts as the start of its singular: cherri(es) → cherry, tomatoe(s) → tomato
       const partly = w => w.length < 4 ? [w] : [w, w.replace(/ie?$/, 'y'), w.replace(/e$/, '')];
       const hasStart = (ws, w) => partly(w).some(p => has(ws, p, true));
+      // A typo still finds its drink (old fashoned, margarta, negorni): longer words may be a letter or two off,
+      // and two letters swapped counts as one slip.
+      const near = (a, b) => {
+        const max = a.length >= 8 ? 2 : a.length >= 5 ? 1 : 0;
+        if (!max || Math.abs(a.length - b.length) > max) return false;
+        let prev = null, row = Array.from({ length: b.length + 1 }, (_, j) => j);
+        for (let i = 1; i <= a.length; i++) {
+          const next = [i];
+          for (let j = 1; j <= b.length; j++) {
+            next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            if (prev && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], prev[j - 2] + 1);
+          }
+          prev = row; row = next;
+        }
+        return row[b.length] <= max;
+      };
+      // "What I've got on hand" (Philip's promise under the search box): when no one drink has everything typed,
+      // the words are a shelf, and the answer is every drink that shelf can make, then the ones a single ingredient away.
+      // An ingredient counts as on hand when its main words were typed (rum covers white rum, vermouth covers sweet vermouth,
+      // limes covers lime juice); water, ice, salt and sugar are always on hand.
+      const optional = new Set(['juice', 'fresh', 'cooled', 'hot', 'prepared', 'homemade', 'heavy', 'lightly', 'whipped', 'leave', 'leaf', 'wedge', 'cube', 'white', 'dark',
+        'aged', 'blended', 'overproof', 'sweet', 'dry', 'green', 'yellow', 'black', 'seal', 'gosling', 'islay', 'citrus', 'syrup', 'of', 'and', 'blanc', 'lillet'].map(stem));
+      const free = new Set(['water', 'ice', 'salt', 'pepper', 'sugar'].map(stem));
+      const foods = new Set(['orange', 'cherry', 'coffee', 'espresso'].map(stem));
+      // what a typed word also brings along: sugar makes simple syrup, "whiskey" is any of them, a brand is its kind of bottle
+      const brings = { sugar: ['simple', 'demerara'], simple: ['demerara'], whiskey: ['bourbon', 'rye', 'scotch', 'irish'], whisky: ['bourbon', 'rye', 'scotch', 'irish'],
+        angostura: ['bitters'], peychaud: ['bitters'], club: ['soda'], seltzer: ['soda'], sparkling: ['soda'], coffee: ['espresso'],
+        brandy: ['cognac'], champagne: ['prosecco'], prosecco: ['champagne'], sprite: ['7up'], cointreau: ['orange liqueur'], curacao: ['orange liqueur'],
+        triple: ['orange liqueur'], kahlua: ['coffee liqueur'], squirt: ['grapefruit soda'], lillet: ['lillet'] };
+      const needs = text => text.split(' · ').map(ing => ({ label: ing.split(',')[0], ways: ing.split(',')[0].split(/ or /).map(alt => {
+        const all = split(alt);
+        let must = all.filter(w => !optional.has(w));
+        if (must.includes(stem('liqueur')) && must.length > 1 && !must.some(w => foods.has(w))) must = must.filter(w => w !== stem('liqueur'));   // maraschino covers maraschino liqueur; an orange doesn't cover orange liqueur
+        if (!must.length) must = all;
+        if (must.includes('bitters')) must = ['bitters'];   // any bitters will do: bourbon, sugar and bitters make an Old Fashioned
+        if (must.every(w => free.has(w))) return null;   // always on hand
+        const less = must.filter(w => w !== 'water');
+        return less.length ? less : must;
+      }) }));
+      items.forEach(it => { it.needs = needs(it.i); });
+      const shelf = words => {
+        const have = new Set(words), whole = new Set();
+        words.forEach(w => (brings[w] || []).forEach(x => x.includes(' ') ? whole.add(split(x).sort().join(' ')) : have.add(stem(x))));
+        const got = way => way === null || way.every(w => have.has(w)) || whole.has(way.slice().sort().join(' '));
+        return items.map(it => {
+          const missing = it.needs.filter(n => !n.ways.some(got)), used = it.needs.filter(n => n.ways.some(w => w !== null && got(w))).length;
+          return { it, missing, used };
+        }).filter(r => r.used && r.missing.length <= 1).sort((a, b) => (a.missing.length - b.missing.length) || (b.used - a.used) || a.it.n.localeCompare(b.it.n));
+      };
+      const row = (it, need) => '<li><a class="result" href="' + esc(it.h) + '"><svg class="result-icon" aria-hidden="true"><use href="#' + esc(it.s) + '-icon"/></svg>'
+        + '<span><b>' + esc(it.n) + '</b><small>' + esc(it.i) + '</small>' + (need ? '<small class="result-need">' + esc((form.dataset.need || "You'd need:") + ' ' + need) + '</small>' : '') + '</span></a></li>';
+      const showShelf = (words, onlyIfMakes) => {   // a shelf, not a drink: what it makes, then what's one ingredient away
+        const made = shelf(words), can = made.filter(r => !r.missing.length).length, close = made.length - can;
+        if (!made.length || (onlyIfMakes && !can)) return false;
+        const n = k => k + (k === 1 ? ' drink' : ' drinks');
+        count.textContent = can ? 'You can make ' + n(can) + (close ? ', and ' + (close === 1 ? '1 more is' : close + ' more are') + ' one ingredient away.' : '.')
+          : n(close) + (close === 1 ? ' is' : ' are') + ' one ingredient away.';
+        list.innerHTML = made.map(r => row(r.it, r.missing.length ? r.missing[0].label : '')).join('');
+        return true;
+      };
       const run = () => {
         const words = split(input.value).filter(w => !skip.has(w));
         if (!words.length) { list.innerHTML = ''; count.textContent = ''; return; }
         const done = words.slice(0, -1), last = words[words.length - 1];
+        const named = it => words.every((w, i) => i === words.length - 1 ? hasStart(it.name, w) : has(it.name, w, false));
+        // Three or more things that aren't a drink's name, and make at least one drink, are a shelf ("rye, simple syrup,
+        // angostura" makes an Old Fashioned; the Toronto has all three but needs Fernet too). Otherwise words find every
+        // drink that has them all (gin lime; tequila lime grapefruit finds the Paloma), and a shelf is the fallback.
+        if (words.length >= 3 && !items.some(named) && showShelf(words, true)) return;
         const find = start => items.filter(it => done.every(w => has(it.all, w, false)) && (start ? hasStart(it.all, last) : has(it.all, last, false)));
         let hits = find(false);
         if (!hits.length) hits = find(true);
-        const named = it => words.every((w, i) => i === words.length - 1 ? hasStart(it.name, w) : has(it.name, w, false));
+        if (!hits.length) hits = items.filter(it => words.every(w => it.all.some(x => x === w || near(w, x))));
+        if (!hits.length && words.length > 1 && showShelf(words)) return;
         hits.sort((a, b) => (named(b) - named(a)) || a.n.localeCompare(b.n));
         count.textContent = hits.length ? hits.length + (hits.length === 1 ? ' drink' : ' drinks') : (form.dataset.none || '');
-        list.innerHTML = hits.map(it => '<li><a class="result" href="' + esc(it.h) + '"><svg class="result-icon" aria-hidden="true"><use href="#' + esc(it.s) + '-icon"/></svg>'
-          + '<span><b>' + esc(it.n) + '</b><small>' + esc(it.i) + '</small></span></a></li>').join('');
+        list.innerHTML = hits.map(it => row(it, '')).join('');
       };
       input.addEventListener('input', run);
       form.addEventListener('submit', e => { e.preventDefault(); const first = list.querySelector('a'); if (first) first.click(); });

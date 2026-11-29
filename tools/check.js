@@ -1,7 +1,7 @@
 // Checks every built page in a phone-sized browser before it ships.
 //   NODE_PATH=$(npm root -g) node tools/check.js            (all pages)
 //   NODE_PATH=$(npm root -g) node tools/check.js fermentation
-// Looks for: script errors, broken images, sideways overflow at 390px,
+// Looks for: script errors, broken images, links that go nowhere, sideways overflow at 390px,
 // animation running with scripts OFF, a still page with reduced motion,
 // and (where a page has one) the rewind picture and its era label in sync.
 // Screenshots of every scene land in tools/shots/ (not committed).
@@ -52,6 +52,14 @@ const md5 = b => crypto.createHash('md5').update(b).digest('hex').slice(0, 8);
         figs: [...document.querySelectorAll('.fig')].map(f => f.id),
         js: document.documentElement.classList.contains('js'),
       }));
+      // every link on the page goes somewhere: the file exists, and so does the spot on it (#grenadine)
+      const links = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith('file:')));
+      const dead = [...new Set(links)].filter(h => {
+        const u = new URL(h), file = decodeURIComponent(u.pathname);
+        if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return true;
+        return u.hash.length > 1 && !fs.readFileSync(file, 'utf8').includes(`id="${decodeURIComponent(u.hash.slice(1))}"`);
+      });
+      if (dead.length) fail(slug, 'links that go nowhere: ' + dead.map(h => path.relative(BUILT, decodeURIComponent(new URL(h).pathname)) + new URL(h).hash).join(', '));
       if (errors.length) fail(slug, 'script errors: ' + errors.join(' | '));
       if (info.overflow > 0) fail(slug, `page is ${info.overflow}px wider than the phone`);
       if (info.broken) fail(slug, `${info.broken} broken image(s)`);
@@ -104,10 +112,15 @@ const md5 = b => crypto.createHash('md5').update(b).digest('hex').slice(0, 8);
         const loc = page.locator('#' + id);
         if (!(await loc.count())) continue;
         await loc.scrollIntoViewIfNeeded();
+        // a scene can hold still for a beat inside its loop (the Kentucky map did, and failed one run in three),
+        // so look again a few times before calling it stuck
         const a = md5(await loc.screenshot({ animations: 'allow' }));
-        await page.waitForTimeout(id === 'rewind' ? 2600 : 900);
-        const b = md5(await loc.screenshot({ animations: 'allow' }));
-        if (a === b) fail(slug, `#${id} doesn't move with scripts off`); else moving.push(id);
+        let moved = false;
+        for (let i = 0; i < 6 && !moved; i++) {
+          await page.waitForTimeout(id === 'rewind' ? 2600 : 900);
+          moved = md5(await loc.screenshot({ animations: 'allow' })) !== a;
+        }
+        if (!moved) fail(slug, `#${id} doesn't move with scripts off`); else moving.push(id);
       }
       console.log(`  scripts off: moving -> ${moving.join(', ') || 'nothing checked'}`);
       await ctx.close();

@@ -15,6 +15,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - **Maker's Mark / The Bartender's Perspective** (`makers-mark/bartender/`): the recipe card's kicker, the how-to line after each step title, "→ The Cocktail Menu", and the "If you like Maker's" section.
 - **The Manhattan and the El Diablo**: the step captions under their step-by-step animations.
 - **Common Spirits Questions** (the footer on every page, `src/kit/questions.md`): "→ What is distillation, anyway??" (Nov 28).
+- **The Cocktail Menu's search** (`src/kit/kit.js`, Nov 28): when you list what's on hand, the line above the results ("You can make 1 drink, and 11 more are one ingredient away.") and the "You'd need:" under a drink that's one short.
 - **Distillation** (`distillation/`, Nov 28): the whole hub (live; Philip: "Go!").
 
 ## Pages waiting to be built (they show as "Coming soon" now)
@@ -61,6 +62,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - [ ] **Pepper in rabbit-hole links.** Go back through the early pages (Maker's Mark and its three doors, Fermentation) and add links inside the story itself, wherever a line touches something that has its own page: wheated bourbon, what bourbon is, aging, the other bottles on the premium shelf, and so on. The links at the end stay; these would be extra. *(Philip, Oct 29 2026)*
 
 ## Before anyone outside friends sees it
+- [ ] **Bundle the fonts.** Pages load Alegreya Sans, Gaegu and Young Serif from Google Fonts when they're viewed: a third-party request on every page, no fonts offline or where Google is blocked, and the checker (which can't reach Google) has never laid a page out in them. Self-host them (one shared copy, or baked into each page). Nov 28: this session's network couldn't download the font files; attach them, or allow fonts.googleapis.com and fonts.gstatic.com in the network settings.
 - [ ] **Photo permissions.** Everything in `src/photos/` belongs to the brands. Suntory Global Spirits: the Maker's Mark bottle shots, the 1966 "It tastes expensive... and is." ad, Booker's and Knob Creek. Sazerac: Blanton's. Brown-Forman: Woodford Reserve. Get permission before launch; Philip has friends at Suntory for intros.
 - [ ] **The repo is public**, so those photos are visible on GitHub. Philip chose this knowingly (Oct 27 2026). Revisit if anything changes.
 - [ ] **Search engines.** Pages carry `noindex` (`src/kit/page.html`) and `robots.txt` blocks crawlers. Remove both at launch.
