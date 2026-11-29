@@ -41,4 +41,4 @@ Make it with Jameson:
 Irish Coffee
 More from Pernod Ricard
 Pernod Ricard also owns Absolut, Beefeater, Chivas Regal, Del Maguey Vida, The Glenlivet, Goslings, Kahlúa, Lillet Blanc, Malibu and Redbreast.
-← Back to the Spirits List
+← Back to Irish, Japanese & Canadian Whisky

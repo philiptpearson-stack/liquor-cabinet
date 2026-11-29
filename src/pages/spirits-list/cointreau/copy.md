@@ -41,4 +41,4 @@ Cosmopolitan
 Corpse Reviver No. 2
 More from Rémy Cointreau
 Rémy Cointreau also owns Mount Gay.
-← Back to the Spirits List
+← Back to Liqueurs

@@ -4,6 +4,7 @@
 # The build refuses to publish the page if its words drift from this file.
 # Welcome lines and door names from Philip; Cabinet Card facts from the fact sheet, Oct 2026.
 # The Cabinet Card's one-line summary is Claude's draft. Oct 29 2026: card trimmed to style, founders, ownership.
+# Nov 28 2026: Back goes to its shelf on the Spirits List, Bourbon & American Whiskey (the Spirits List has a door per category now).
 
 Maker's Mark.
 Oh hey. You found the one with the drippy red wax. It's a classic.
@@ -22,4 +23,4 @@ The Founder's Gamble
 Margie Samuels: One of Whiskey's Most Iconic Women
 The Wall Street Journal Article that Changed *Everything*
 The Bartender's Perspective
-← Back to the Spirits List
+← Back to Bourbon & American Whiskey

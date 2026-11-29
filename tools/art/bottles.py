@@ -11,7 +11,7 @@ Nov 28 2026: CLAUDE'S DRAFTS, waiting on Philip: everything in PAGES. Facts were
 bottle's 'sources' (see its copy.md).
 """
 
-CATEGORIES = [   # the Spirits List's sections, in order
+CATEGORIES = [   # the Spirits List's sections, in order: each a door on the Spirits List, with its own page of bottles (Philip, Nov 28)
     ('bourbon', 'Bourbon & American Whiskey'),
     ('scotch', 'Scotch'),
     ('world', 'Irish, Japanese & Canadian Whisky'),
@@ -23,6 +23,11 @@ CATEGORIES = [   # the Spirits List's sections, in order
     ('aperitivo', 'Aperitivo, Amaro & Vermouth'),
     ('bitters', 'Bitters'),
 ]
+CAT_SLUG = {   # where each category's page lives: spirits-list/<slug>/
+    'bourbon': 'bourbon-and-american-whiskey', 'scotch': 'scotch', 'world': 'irish-japanese-and-canadian-whisky',
+    'agave': 'tequila-and-mezcal', 'gin': 'gin-and-vodka', 'rum': 'rum', 'brandy': 'brandy-and-cognac',
+    'liqueur': 'liqueurs', 'aperitivo': 'aperitivo-amaro-and-vermouth', 'bitters': 'bitters',
+}
 
 SGS, DIAGEO, PERNOD, SAZERAC, BACARDI, CAMPARI = 'Suntory Global Spirits', 'Diageo', 'Pernod Ricard', 'Sazerac', 'Bacardi', 'Campari Group'
 BF, HH, WGS, MH, REMY, BECLE, BRANCA = 'Brown-Forman', 'Heaven Hill', 'William Grant & Sons', 'Moët Hennessy', 'Rémy Cointreau', 'Becle', 'Fratelli Branca'

@@ -43,4 +43,4 @@ Whiskey Sour
 Gold Rush
 More from Brown-Forman
 Brown-Forman also owns Jack Daniel's and Old Forester.
-← Back to the Spirits List
+← Back to Bourbon & American Whiskey

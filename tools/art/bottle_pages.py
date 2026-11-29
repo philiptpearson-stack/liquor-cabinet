@@ -4,8 +4,10 @@
 
 Writes, for every bottle in bottles.PAGES:
   src/pages/spirits-list/<slug>/  story.html, copy.md, page.json, page.css, scenes/bottle.svg
-and the Spirits List itself (src/pages/spirits-list/story.html, copy.md, cast.svg, page.css): the bottles by category,
-each card with its parent company up top (Philip, Nov 28 2026).
+for every category (bottles.CATEGORIES), a page of its bottles, each card with its parent company up top:
+  src/pages/spirits-list/<category slug>/  (the same files; scenes/shelf.svg)
+and the Spirits List itself (src/pages/spirits-list/story.html, copy.md, cast.svg, page.css): a door per category
+(Philip, Nov 28 2026: a door per category, so 79 bottles don't make one endless page).
 
 A standard bottle page: the parent company over the name, the bottle on the bar, the Cabinet Card, the Bottle's Story,
 the Bartender's Perspective (with the drinks on our menu it goes in), and the rest of its family. The fullest stories
@@ -17,7 +19,7 @@ import pathlib
 import re
 import sys
 from art import *
-from menu_art import at, glass, label_text, TWINKLE_CSS
+from menu_art import at, glass, label_text, bottle, bitters, wheel, TWINKLE_CSS
 from front_scenes import backbar, counter, COUNTER, more_bottles
 import bottles as B
 import menu_drinks as MD
@@ -134,7 +136,8 @@ def bottle_page(slug):
     if p.get('drinks'):
         s += [f'  <p class="t"><strong>Make it with {esc(NAME[slug])}:</strong></p>'] + drink_doors(slug, p['drinks'])
     s += [''] + family(slug)
-    s += ['', '  <nav class="end-doors" aria-label="Where next">', '    <p class="back"><a href="@page:spirits-list">← Back to the Spirits List</a></p>', '  </nav>', '</div>']
+    cat = B.BY_SLUG[slug][2]
+    s += ['', '  <nav class="end-doors" aria-label="Where next">', f'    <p class="back"><a href="@page:spirits-list/{B.CAT_SLUG[cat]}">← Back to {esc(CAT[cat])}</a></p>', '  </nav>', '</div>']
     return '\n'.join(s) + '\n'
 
 
@@ -162,26 +165,105 @@ def write_bottle(slug):
     (d / 'copy.md').write_text(copy_md(story, head))
 
 
-# ---------------------------------------------------------------- the Spirits List
+# ---------------------------------------------------------------- the Spirits List: a door per category
+def cat_icons():
+    """Door icons for the categories: the Spirits 101 lesson icons where one fits, drawn here where none does."""
+    s101 = (REPO / 'src/pages/spirits-101/cast.svg').read_text()
+    borrow = {'bourbon': 'bourbon-icon', 'scotch': 'scotch-icon', 'agave': 'tequila-icon', 'rum': 'rum-icon', 'brandy': 'brandy-icon', 'liqueur': 'liqueur-icon'}
+    out = {}
+    for key, sym in borrow.items():
+        inner = re.search(rf'<symbol id="{sym}" viewBox="0 0 120 120">(.*?)</symbol>', s101, flags=re.S).group(1)
+        out[key] = inner.replace(f'id="s101-', f'id="sl-{key}-').replace('url(#s101-', f'url(#sl-{key}-')
+    out['world'] = (at(28, 112, bottle('spirit', '#5e8a4a', 'Irish'), 1.02) + at(60, 112, bottle('liqueur', '#c98a3c', 'Japan'), 1.02, 0)
+                    + at(93, 112, bottle('tall', '#b9792c', 'Canada'), 1.0) + sparkle(104, 24, 5))
+    out['gin'] = at(40, 112, bottle('spirit', '#d9ece9', 'Gin'), 1.3) + at(84, 112, bottle('tall', '#eef4f6', 'Vodka'), 1.3) + sparkle(16, 28, 5)
+    out['aperitivo'] = (at(38, 112, bottle('liqueur', '#c0262d', 'Bitter'), 1.2) + at(82, 112, bottle('wine', '#6e2a24', 'Vermouth'), 1.12)
+                        + at(100, 104, wheel('orange', 9), 1) + sparkle(18, 26, 5))
+    out['bitters'] = at(42, 96, bitters('bitters', '#7d2f2a'), 1.45) + at(82, 100, bitters('bitters', '#b3202a'), 1.3) + sparkle(104, 24, 5) + sparkle(16, 34, 4)
+    return out
+
+
+def written(key):
+    return [r for r in B.ROSTER if r[2] == key and home(r[1])]
+
+
+def card(r):
+    name, slug, _, owner, _ = r
+    pic = '<!--scene:makers-door-->' if slug == 'makers-mark' else f'<svg class="door-icon" aria-hidden="true"><use href="#{slug}-bottle"/></svg>'
+    return (f'    <a class="door wide" href="@page:{home(slug)}">{pic}<span class="door-text"><span class="door-kicker">{esc(owner)}</span><br>'
+            f'<span class="door-label">{esc(name)}</span></span></a>')
+
+
+def shelf_scene(key):
+    """The category's shelf: its written bottles in a pool of light on the bar, a few still-to-come ones (question marks) beside them."""
+    here = written(key)
+    xs = {1: [200], 2: [180, 220], 3: [164, 200, 236], 4: [150, 186, 222, 258]}[min(4, max(1, len(here)))]
+    shown = ''
+    for x, r in zip(xs, here):
+        if r[1] == 'makers-mark':
+            shown += generic_bottle(x, COUNTER, .95, swap='makers-bottle-sm')
+        else:
+            shown += at(x, COUNTER, bottle_art(B.PAGES[r[1]]['art']), .95)
+    waiting = ''.join(at(x, COUNTER, bottle(shape, color, '?'), sc) for x, shape, color, sc in
+                      ((112, 'wine', '#6b3326', .7), (138, 'tall', '#cfe6df', .72), (276, 'spirit', '#c98a3c', .7), (302, 'liqueur', '#b8621f', .74)))
+    glow = wash(f'<ellipse cx="200" cy="{COUNTER - 30}" rx="{30 + 20 * len(xs)}" ry="48" fill="#f6e3a8" opacity=".6"/>')
+    sp = sparkle(150, 64, 5.5, 'twinkle') + sparkle(250, 56, 5, 'twinkle d2') + sparkle(232, 112, 4, 'twinkle d3')
+    names = name_list([r[0] for r in here])
+    return svg_view(backbar + counter + glow + waiting + shown + sp,
+                    f'The {CAT[key]} shelf: {names} on the bar in a pool of light, more bottles with question marks on their labels beside them', '84 24 232 150')
+
+
+def write_category(key):
+    title, slug = CAT[key], B.CAT_SLUG[key]
+    here = written(key)
+    more = len([r for r in B.ROSTER if r[2] == key]) - len(here)
+    d = SL / slug
+    (d / 'scenes').mkdir(parents=True, exist_ok=True)
+    *first, last = title.split(' ')
+    pre = (' '.join(first) + ' ') if first else ''
+    s = [f'<h1><small class="h1-lead">The Spirits List:</small> {esc(pre)}<span>{esc(last)}.</span></h1>', '', '<div class="flow">',
+         '  <figure class="fig" id="s-shelf"><div class="sheet"><!--scene:shelf--></div></figure>',
+         f'  <p class="t">These are the <em>{esc(title)}</em> bottles.</p>',
+         '  <p class="t">Pick one, and I\'ll tell you its story.</p>', '',
+         f'  <nav class="doors bottles" aria-label="{esc(title)}">'] + [card(r) for r in here] + ['  </nav>']
+    if more:
+        s += ['  <nav class="doors" aria-label="Still to come">',
+              '    <div class="door soon wide" aria-disabled="true"><svg class="door-icon" aria-hidden="true"><use href="#more-bottles-icon"/></svg>'
+              f'<span class="door-text"><span class="door-label">{more} more {"bottle" if more == 1 else "bottles"}</span><span class="stamp">Coming soon</span></span></div>',
+              '  </nav>']
+    s += ['', '  <nav class="end-doors" aria-label="Where next">', '    <p class="back"><a href="@page:spirits-list">← Back to the Spirits List</a></p>', '  </nav>', '</div>']
+    story = '\n'.join(s) + '\n'
+    (d / 'story.html').write_text(story)
+    (d / 'scenes' / 'shelf.svg').write_text(shelf_scene(key) + '\n')
+    if any(r[1] == 'makers-mark' for r in here):   # Maker's Mark's card shows the bottle itself (drawn by front_scenes.py)
+        (d / 'scenes' / 'makers-door.svg').write_text((SL / 'scenes' / 'makers-door.svg').read_text())
+    (d / 'page.css').write_text(f'/* The Spirits List / {title}. Written by tools/art/bottle_pages.py; edit it there. */\n' + TWINKLE_CSS + '\n'
+                                '.flow .doors .door-icon{width:96px;height:96px}.flow .doors .door.wide .door-icon{width:96px;height:96px}\n')
+    (d / 'page.json').write_text(json.dumps({'title': f'{title} · The Spirits List · The Bottle and the Bartender',
+                                             'description': f'The {title} on the Spirits List: pick a bottle, and hear its story.',
+                                             'label': f'The Spirits List / {title}'}, indent=2, ensure_ascii=False) + '\n')
+    head = [f'# The Spirits List / {title}: copy', '',
+            '# One line per line of text on the page, in order. Illustrations are not included.',
+            '# Written by tools/art/bottle_pages.py from tools/art/bottles.py.',
+            "# Nov 28 2026: CLAUDE'S DRAFT, waiting on Philip (\"These are the...\" follows the Cocktail Menu's sections)."]
+    (d / 'copy.md').write_text(copy_md(story, head))
+
+
 def spirits_list():
+    icons = cat_icons()
     s = ['<h1>The Spirits <span>List.</span></h1>', '', '<div class="flow">',
          '  <figure class="fig" id="s-shelf"><div class="sheet"><!--scene:shelf--></div></figure>',
          '  <p class="punch">Here\'s what\'s on the shelf so far.</p>',
-         '  <p class="t">Pick a bottle, and I\'ll tell you its story.</p>']
+         '  <p class="t">Pick a shelf, then a bottle, and I\'ll tell you its story.</p>', '',
+         '  <nav class="doors" aria-label="Pick a shelf">']
     for key, title in B.CATEGORIES:
-        here = [r for r in B.ROSTER if r[2] == key and home(r[1])]
-        if not here:
-            continue
-        s += ['', f'  <h2>{esc(title)}</h2>', f'  <nav class="doors bottles" aria-label="{esc(title)}">']
-        for name, slug, _, owner, _ in here:
-            pic = '<!--scene:makers-door-->' if slug == 'makers-mark' else f'<svg class="door-icon" aria-hidden="true"><use href="#{slug}-bottle"/></svg>'
-            s.append(f'    <a class="door wide" href="@page:{home(slug)}">{pic}<span class="door-text"><span class="door-kicker">{esc(owner)}</span><br>'
-                     f'<span class="door-label">{esc(name)}</span></span></a>')
-        s.append('  </nav>')
-    s += ['', '  <nav class="doors" aria-label="Still to come">',
-          '    <div class="door soon wide" aria-disabled="true"><svg class="door-icon" aria-hidden="true"><use href="#more-bottles-icon"/></svg>'
-          '<span class="door-text"><span class="door-label">More bottles</span><span class="stamp">Coming soon</span></span></div>',
-          '  </nav>', '',
+        if written(key):
+            s.append(f'    <a class="door" href="@page:spirits-list/{B.CAT_SLUG[key]}"><svg class="door-icon" aria-hidden="true"><use href="#{key}-shelf-icon"/></svg>'
+                     f'<span class="door-label">{esc(title)}</span></a>')
+        else:
+            s.append(f'    <div class="door soon" aria-disabled="true"><svg class="door-icon" aria-hidden="true"><use href="#{key}-shelf-icon"/></svg>'
+                     f'<span class="door-label">{esc(title)}</span><span class="stamp">Coming soon</span></div>')
+    s += ['  </nav>', '',
           '  <nav class="end-doors" aria-label="Where next">', '    <p class="back"><a href="@home">← Back to The Bar</a></p>', '  </nav>', '</div>']
     story = '\n'.join(s) + '\n'
     (SL / 'story.html').write_text(story)
@@ -189,23 +271,27 @@ def spirits_list():
             '# One line per line of text on the page, in order. Illustrations are not included.',
             '# Written by tools/art/bottle_pages.py from tools/art/bottles.py.',
             '# Nov 3 2026: "Spirits List" is Philip\'s (the front page\'s "Peek at the Spirits List"). CLAUDE\'S DRAFT, waiting on Philip: everything else.',
-            '# Nov 28 2026: bottles by category, each card with its parent company up top (Philip); the category names are the doc\'s.']
+            '# Nov 28 2026: a door per category (Philip: one page of 79 bottles would be WAAAY too long); the category names are the bottle doc\'s.']
     (SL / 'copy.md').write_text(copy_md(story, head))
 
-    # the cast: a door icon per bottle, "More bottles", and the menu's drink icons the bottle pages link to
+    # the cast: the category doors, each bottle's card, "More bottles", and the menu's drink icons the bottle pages link to
     menu_cast = (REPO / 'src/pages/cocktail-menu/cast.svg').read_text()
     want = sorted({d for p in B.PAGES.values() for d in p.get('drinks', [])})
     drinks = ''.join('    ' + re.search(rf'<symbol id="{d}-icon".*?</symbol>', menu_cast, flags=re.S).group(0) + '\n' for d in want)
-    (SL / 'cast.svg').write_text('    <!-- The Spirits List: door icons (bottles, and the drinks they go in). Written by tools/art/bottle_pages.py. -->\n'
+    (SL / 'cast.svg').write_text('    <!-- The Spirits List: door icons (shelves, bottles, and the drinks they go in). Written by tools/art/bottle_pages.py. -->\n'
                                  + f'    <symbol id="more-bottles-icon" viewBox="0 0 120 120">{more_bottles}</symbol>\n'
+                                 + ''.join(f'    <symbol id="{key}-shelf-icon" viewBox="0 0 120 120">{v}</symbol>\n' for key, v in icons.items())
                                  + ''.join(f'    <symbol id="{slug}-bottle" viewBox="0 0 120 120">{icon(slug, p["art"])}</symbol>\n' for slug, p in B.PAGES.items())
                                  + drinks)
-    (SL / 'page.css').write_text('/* The Spirits List: scene motion and the bottle doors. Written by tools/art/bottle_pages.py; edit it there. */\n' + TWINKLE_CSS + '\n'
+    (SL / 'page.css').write_text('/* The Spirits List: scene motion and the shelf doors. Written by tools/art/bottle_pages.py; edit it there. */\n' + TWINKLE_CSS + '\n'
                                  '.flow .doors .door-icon{width:96px;height:96px}.flow .doors .door.wide .door-icon{width:96px;height:96px}\n')
 
 
 if __name__ == '__main__':
     for slug in B.PAGES:
         write_bottle(slug)
+    for key, _ in B.CATEGORIES:
+        if written(key):
+            write_category(key)
     spirits_list()
-    print('spirits list and', len(B.PAGES), 'bottle pages written')
+    print('spirits list,', sum(1 for k, _ in B.CATEGORIES if written(k)), 'shelves and', len(B.PAGES), 'bottle pages written')
