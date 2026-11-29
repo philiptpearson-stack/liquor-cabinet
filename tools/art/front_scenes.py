@@ -126,7 +126,7 @@ write(D / 'cast.svg', '    <!-- The Bar (front page): door icons -->\n' + ''.joi
 halo = wash('<ellipse cx="60" cy="74" rx="34" ry="42" fill="#f6e3a8" opacity=".6"/>')
 write(SL / 'scenes' / 'makers-door.svg', f'<svg class="door-icon" viewBox="0 0 120 120" aria-hidden="true">{halo}{generic_bottle(60, 114, 1.5, swap="makers-bottle-sm")}'
                                                f'{sparkle(98, 30, 6)}{sparkle(22, 50, 4.5)}</svg>\n')
-write(SL / 'cast.svg', '    <!-- The Spirits List: door icons -->\n' + f'    <symbol id="more-bottles-icon" viewBox="0 0 120 120">{more_bottles}</symbol>\n')
+# the Spirits List's cast.svg and page.css are written by bottle_pages.py, with a door icon per bottle (it borrows more_bottles from here)
 # the shelf: Maker's Mark in a little pool of light on the bar, the rest of the back bar still to be asked about
 glow = wash(f'<ellipse cx="200" cy="{COUNTER - 26}" rx="34" ry="44" fill="#f6e3a8" opacity=".6"/>')
 makers = generic_bottle(200, COUNTER, .95, swap='makers-bottle-sm')
@@ -136,9 +136,6 @@ shelf_sp = sparkle(166, 70, 5.5, 'twinkle') + sparkle(236, 62, 5, 'twinkle d2') 
 write(SL / 'scenes' / 'shelf.svg', svg_view(backbar + counter + glow + makers + waiting + shelf_sp,
                                                    "The back bar's shelves of bottles. On the bar in front, a bottle of Maker's Mark sits in a little pool of light, "
                                                    'with four more bottles beside it, question marks on their labels', '84 24 232 150') + '\n')
-write(SL / 'page.css', '/* The Spirits List: scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
-                             '.flow .doors .door-icon{width:96px;height:96px}.flow .doors .door.wide .door-icon{width:96px;height:96px}\n')
-
 write(D / 'page.css', '/* The Bar (front page): scene motion. Written by tools/art/front_scenes.py; edit it there. */\n' + TWINKLE_CSS + '\n'
                             '.hi-wave{animation:hi-wave 1.3s ease-in-out infinite alternate}\n'
                             '@keyframes hi-wave{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}\n'

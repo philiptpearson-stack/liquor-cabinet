@@ -17,6 +17,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - **Common Spirits Questions** (the footer on every page, `src/kit/questions.md`): "→ What is distillation, anyway??" (Nov 28).
 - **The Cocktail Menu's search** (`src/kit/kit.js`, Nov 28): when you list what's on hand, the line above the results ("You can make 1 drink, and 11 more are one ingredient away.") and the "You'd need:" under a drink that's one short.
 - **Distillation** (`distillation/`, Nov 28): the whole hub (live; Philip: "Go!").
+- **The Spirits List and the first three standard bottle pages** (Nov 28, branch `spirits-list-preview`): the list by category with each card's parent company; Jameson, Cointreau and Woodford Reserve (`spirits-list/<slug>/`), built by `tools/art/bottle_pages.py` from `tools/art/bottles.py`. All the words are Claude's drafts.
 
 ## Pages waiting to be built (they show as "Coming soon" now)
 - [x] **Margie Samuels: One of Whiskey's Most Iconic Women** (Maker's Mark door): built Oct 27 2026
@@ -24,6 +25,7 @@ Philip, Nov 28 2026: "keep track of where your words are that I haven't approved
 - [ ] **Bourbon 101** (in Spirits 101; it's the page Door 1's "What IS bourbon, anyway" link was waiting for, so the link says Bourbon 101 now: Philip, Nov 20 2026)
 - [ ] **Spirits 101** (`spirits-101/`, opened Nov 20 2026): the hub is built; every lesson is coming soon. Whiskey 101, then Bourbon, Scotch, Irish Whiskey, Japanese Whisky and Canadian Whisky 101; Tequila / Mezcal, Gin, Vodka, Brandy / Cognac, Liqueur and Rum 101. Drawn by `tools/art/spirits101_scenes.py`; the Bar's door icon is in `front_scenes.py`.
 - [ ] **But how did HUMANS Harness Fermentation?** (the second fermentation story; the hub shows it as coming soon)
+- [ ] **The Spirits List's bottles** (Nov 28 2026): 79 bottles in the doc "The Spirits List: 79 Bottles" (status per bottle there), grouped by category, every card naming its parent company. Each bottle: a standard page (the bottle's story and the bartender's perspective, from `tools/art/bottles.py` via `bottle_pages.py`); about a dozen get the full Maker's Mark treatment.
 - [ ] **Distillation** (`distillation/`, Nov 28 2026): the hub is built like Fermentation's (art in `tools/art/distillation_scenes.py`); both of its stories are coming soon (working titles: "How Does a Still Work?" and "But who figured out DISTILLING?").
 - [ ] **Barrel Aging**: a door in the Spirits 101 hallway (Nov 28), coming soon. Spirits 101 is now the front door to Fermentation and Distillation too ("How every spirit gets made"); their Back links default to Spirits 101.
 - [x] **WSJ page, premium shelf: real bottle photos.** Philip sent Blanton's, Booker's, Knob Creek and Woodford Reserve, cut out and on the shelf Oct 29 2026.

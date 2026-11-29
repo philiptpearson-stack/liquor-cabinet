@@ -58,6 +58,10 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,11.5vw,3.4r
 h1 span{color:var(--accent)}
 /* a small line over a bottle's name: "The Bartender's Perspective:" / Maker's Mark. */
 h1 .h1-lead{display:block;font-size:.46em;line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin-bottom:.12em}
+/* a bottle's parent company, over its name: on its page and on its Spirits List card (Philip, Nov 28) */
+.h1-kicker,.door-kicker{display:block;font:800 .72rem/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1 .h1-kicker{margin-bottom:.55rem}.door .door-kicker{margin-bottom:-.4rem}
+.h1-kicker+br,.door-kicker+br{display:none}
 p{margin:0}
 .flow{display:flex;flex-direction:column;gap:1.15rem;margin-top:1.4rem}
 .t{font-size:1.15rem;line-height:1.62;max-width:34rem}
