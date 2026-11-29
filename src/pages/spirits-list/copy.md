@@ -10,19 +10,12 @@ Here's what's on the shelf so far.
 Pick a shelf, then a bottle, and I'll tell you its story.
 Bourbon & American Whiskey
 Scotch
-Coming soon
 Irish, Japanese & Canadian Whisky
 Tequila & Mezcal
-Coming soon
 Gin & Vodka
-Coming soon
 Rum
-Coming soon
 Brandy & Cognac
-Coming soon
 Liqueurs
 Aperitivo, Amaro & Vermouth
-Coming soon
 Bitters
-Coming soon
 ← Back to The Bar

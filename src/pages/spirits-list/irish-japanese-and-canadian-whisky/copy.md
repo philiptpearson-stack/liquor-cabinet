@@ -7,8 +7,18 @@
 The Spirits List: Irish, Japanese & Canadian Whisky.
 These are the Irish, Japanese & Canadian Whisky bottles.
 Pick one, and I'll tell you its story.
+Becle
+Bushmills
+Suntory Global Spirits
+Canadian Club
+Diageo
+Crown Royal
+Suntory Global Spirits
+Hibiki
 Pernod Ricard
 Jameson
-6 more bottles
-Coming soon
+Pernod Ricard
+Redbreast
+Suntory Global Spirits
+Yamazaki
 ← Back to the Spirits List

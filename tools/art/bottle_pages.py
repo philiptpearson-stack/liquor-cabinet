@@ -49,10 +49,41 @@ SHAPES = {   # outline, label box (y, h, w), cap
     'square': ('M-16 0 L-16 -40 L-13 -43.5 L-5 -45 L-5 -53 L5 -53 L5 -45 L13 -43.5 L16 -40 L16 0Z', (-33, 20, 28), 'M-6 -60 h12 v8 h-12Z'),
     # a flask: rounded, a little wider in the middle, a stubby neck and a wooden stopper (Woodford Reserve)
     'flask': ('M-14 0 Q-17.5 -20 -15.5 -36 Q-13.5 -46 -5 -49 L-4.5 -58 L4.5 -58 L5 -49 Q13.5 -46 15.5 -36 Q17.5 -20 14 0Z', (-34, 22, 26), 'M-5.2 -66 h10.4 v9 h-10.4Z'),
+    # tall and straight, sloped shoulders, a long neck: most whiskey, gin and vodka
+    'tall': ('M-13 0 L-13 -50 Q-13 -56 -6 -59 L-5 -72 L5 -72 L6 -59 Q13 -56 13 -50 L13 0Z', (-41, 22, 23), 'M-5.6 -79 h11.2 v8 h-11.2Z'),
+    # a wine bottle: narrower, high round shoulders, the longest neck (cognac, vermouth, Lillet)
+    'wine': ('M-12 0 L-12 -46 Q-12 -54 -5 -57 L-4.5 -73 L4.5 -73 L5 -57 Q12 -54 12 -46 L12 0Z', (-37, 22, 21), 'M-5 -80 h10 v8 h-10Z'),
+    # short and wide, a stubby neck (tequila, Hendrick's, Chartreuse)
+    'squat': ('M-17 0 L-17 -30 Q-17 -38 -8 -40 L-6 -46 L6 -46 L8 -40 Q17 -38 17 -30 L17 0Z', (-27, 18, 30), 'M-6.6 -53 h13.2 v8 h-13.2Z'),
+    # round-bodied, wider at the hip than the shoulder (Blanton's, Crown Royal, Tanqueray, Baileys)
+    'round': ('M-13 0 Q-19 -14 -17 -28 Q-14 -40 -5 -42 L-5 -54 L5 -54 L5 -42 Q14 -40 17 -28 Q19 -14 13 0Z', (-31, 18, 27), 'M-5.6 -61 h11.2 v8 h-11.2Z'),
+    # an old medicine bottle: straight sides, round shoulders, a short neck (Absolut)
+    'apothecary': ('M-15 0 L-15 -44 Q-15 -52 -5 -53 L-5 -60 L5 -60 L5 -53 Q15 -52 15 -44 L15 0Z', (-37, 22, 27), 'M-5.6 -66 h11.2 v7 h-11.2Z'),
+}
+GROW = {'bitters': 1.3}   # a dasher bottle is little: drawn a bit bigger, so it doesn't vanish on the bar
+
+
+def size(a, s):
+    """Scale s for a bottle the height of Jameson's (71 to the top of the cap); a taller bottle is drawn a little smaller, so it fits."""
+    if a['shape'] in GROW:
+        return s * GROW[a['shape']]
+    top = -float(SHAPES[a['shape']][2].split()[1])
+    return s * min(1, 71 / top)
+
+# the drink poured beside the bottle: a drink on our menu, by its slug (drawn as the menu draws it), or one of these
+SIDES = {
+    'neat': dict(kind='rocks', color='#c98a3c', level=-22),
+    'rocks': dict(kind='rocks', color='#d9a65a', iced=True),
+    'highball': dict(kind='highball', color='#ecd9a0', garnish=['lemon-twist'], iced=True),
+    'shot': dict(kind='rocks', color='#a8521e', level=-20),
+    'cream': dict(kind='rocks', color='#d9c2a0', iced=True),
+    'collins': 'tom-collins', 'mule': 'moscow-mule', 'stormy': 'dark-and-stormy', 'spritz': 'aperol-spritz', 'espresso': 'espresso-martini',
 }
 
 
 def bottle_art(a):
+    if a['shape'] == 'bitters':   # a dasher bottle (menu_art's), its foot moved up to 0
+        return at(0, -18, bitters('', a['glass'])) + label_text(a['label'], 20, -19.5, 13)
     d, (ly, lh, lw), cap = SHAPES[a['shape']]
     label = f'<rect x="{-lw / 2:g}" y="{ly}" width="{lw}" height="{lh}" rx="1.6"'
     return (wash(f'<path d="{d}" fill="{a["glass"]}"/>{label} fill="#fbf3e3"/><path d="{cap}" fill="{a["cap"]}"/>')
@@ -61,19 +92,40 @@ def bottle_art(a):
             + label_text(a['label'], lw, ly, lh))
 
 
+def side(s):
+    """The side drink as a glass spec: kind, color, garnish, iced, crushed, level (and foam, layers, for a drink off the menu)."""
+    s = SIDES.get(s, s) if isinstance(s, str) else s
+    s = SIDES.get(s, s) if isinstance(s, str) else s
+    if isinstance(s, dict):
+        return s
+    d = MD.BY_SLUG[s]
+    served_iced = any((a[0] == 'ice' and a[1] == 'glass') or a[0] == 'dump' for _, acts in d['steps'] for a in acts)   # as menu_pages.iced
+    layers = [(.68, 1, '#5a2e14')] if s == 'dark-and-stormy' else d.get('layers')
+    return dict(kind=d['glass'], color=d['color'], garnish=d['garnish'], iced=served_iced, crushed=bool(d.get('ice') or d.get('crushed')),
+                level=d.get('level'), foam=d.get('foam', False), layers=layers)
+
+
+SIDE_SCALE = {'coupe': 1.8, 'martini': 1.55, 'rocks': 1.45, 'highball': 1.3, 'flute': 1.25, 'copper-mug': 1.3, 'wine': 1.15, 'mug': 1.35, 'julep-cup': 1.4,
+              'hurricane': 1.25, 'buena-vista': 1.15}   # menu_pages.HERO_SCALE: so every glass sits beside the bottle at about the same size
+
+
 def side_glass(slug, s):
-    return glass(s['kind'], f'{slug}-side', s['color'], s.get('garnish', ()), iced=s.get('iced', False), crushed=s.get('crushed', False))
+    s = side(s)
+    g = glass(s['kind'], f'{slug}-side', s['color'], s.get('garnish', ()), iced=s.get('iced', False), crushed=s.get('crushed', False),
+              top=s.get('level'), foam=s.get('foam', False), layers=s.get('layers'))
+    return g, .74 * SIDE_SCALE[s['kind']] / SIDE_SCALE['rocks']
 
 
 def icon(slug, a):
     halo = wash('<ellipse cx="60" cy="72" rx="34" ry="44" fill="#f6e3a8" opacity=".6"/>')
-    return halo + at(60, 114, bottle_art(a), 1.42) + sparkle(98, 28, 6) + sparkle(22, 48, 4.5)
+    return halo + at(60, 114, bottle_art(a), size(a, 1.42)) + sparkle(98, 28, 6) + sparkle(22, 48, 4.5)
 
 
 def hero(slug, a):
     glow = wash(f'<ellipse cx="196" cy="{COUNTER - 34}" rx="40" ry="56" fill="#f6e3a8" opacity=".6"/>')
     sp = sparkle(150, 54, 5.5, 'twinkle') + sparkle(248, 50, 5, 'twinkle d2') + sparkle(262, 108, 4, 'twinkle d3')
-    return svg_view(backbar + counter + glow + at(192, COUNTER, bottle_art(a), 1.5) + at(240, COUNTER, side_glass(slug, a['side']), .74) + sp,
+    g, gs = side_glass(slug, a['side'])
+    return svg_view(backbar + counter + glow + at(192, COUNTER, bottle_art(a), size(a, 1.5)) + at(240, COUNTER, g, gs) + sp,
                     f'A bottle of {NAME[slug]} on the bar in a little pool of light, a drink poured beside it, the back bar behind', '84 24 232 150')
 
 
@@ -85,6 +137,8 @@ def esc(t):
 def line(t):
     if isinstance(t, tuple) and t[0] == 'punch':
         return f'  <p class="punch">{t[1]}</p>'
+    if isinstance(t, tuple) and t[0] == 'quote':
+        return f'  <figure class="quote"><blockquote><p>{t[1]}</p></blockquote></figure>'
     return f'  <p class="t">{t}</p>'
 
 
@@ -117,7 +171,7 @@ def family(slug):
     kin = sorted((r for r in B.ROSTER if r[3] == owner and r[1] != slug), key=lambda r: r[0].lower().removeprefix('the '))
     if not kin:
         return []
-    names = [f'<a class="inline-go" href="@page:{home(r[1])}">{esc(r[0])}</a>' if home(r[1]) else esc(r[0]) for r in kin]
+    names = [f'<a class="inline-go in-sentence" href="@page:{home(r[1])}">{esc(r[0])}</a>' if home(r[1]) else esc(r[0]) for r in kin]
     return [f'  <h2>More from {esc(owner)}</h2>',
             f'  <p class="t">{esc(owner)} also owns {name_list(names)}.</p>']
 
@@ -161,7 +215,9 @@ def write_bottle(slug):
     head = [f'# The Spirits List / {NAME[slug]}: copy', '',
             '# One line per line of text on the page, in order. Illustrations are not included.',
             '# Written by tools/art/bottle_pages.py from tools/art/bottles.py; edit the words there.',
-            "# Nov 28 2026: CLAUDE'S DRAFT, waiting on Philip. Facts checked against:"] + [f'#   {t}: {u}' for t, u in p['sources']]
+            "# Nov 28 2026: CLAUDE'S DRAFT, waiting on Philip. " + ('Facts checked against:' if p['sources'] else
+                                                                  "Facts from Claude's memory, NOT yet checked: check them before this goes live.")
+            ] + [f'#   {t}: {u}' for t, u in p['sources']]
     (d / 'copy.md').write_text(copy_md(story, head))
 
 
@@ -194,23 +250,51 @@ def card(r):
             f'<span class="door-label">{esc(name)}</span></span></a>')
 
 
+SHELF = {   # the bottles standing on each category's shelf (at most six; the rest are a door away)
+    'bourbon': ['blantons', 'buffalo-trace', 'makers-mark', 'woodford-reserve', 'wild-turkey', 'bulleit'],
+    'scotch': ['the-glenlivet', 'glenfiddich', 'johnnie-walker', 'lagavulin', 'laphroaig', 'monkey-shoulder'],
+    'world': ['bushmills', 'redbreast', 'jameson', 'crown-royal', 'hibiki', 'yamazaki'],
+    'agave': ['espolon', 'don-julio', 'patron', 'casamigos', 'del-maguey-vida', 'jose-cuervo'],
+    'gin': ['beefeater', 'bombay-sapphire', 'tanqueray', 'hendricks', 'titos', 'absolut'],
+    'rum': ['captain-morgan', 'appleton-estate', 'bacardi', 'goslings', 'mount-gay', 'malibu'],
+    'brandy': ['hennessy', 'lairds-applejack'],
+    'liqueur': ['luxardo-maraschino', 'grand-marnier', 'cointreau', 'green-chartreuse', 'st-germain', 'kahlua'],
+    'aperitivo': ['carpano-antica', 'campari', 'aperol', 'lillet-blanc', 'fernet-branca', 'martini-and-rossi'],
+    'bitters': ['angostura', 'peychauds'],
+}
+
+
+FRONT = ['campari', 'jameson', 'johnnie-walker', 'makers-mark', 'patron', 'tanqueray', 'hennessy']   # the Spirits List's own shelf: a bottle from all over
+
+
 def shelf_scene(key):
-    """The category's shelf: its written bottles in a pool of light on the bar, a few still-to-come ones (question marks) beside them."""
-    here = written(key)
-    xs = {1: [200], 2: [180, 220], 3: [164, 200, 236], 4: [150, 186, 222, 258]}[min(4, max(1, len(here)))]
+    """The category's shelf (or, key None, the Spirits List's): up to seven written bottles in a pool of light on the bar,
+    and while some are still to come, a few bottles with question marks beside them."""
+    if key is None:
+        here = [B.BY_SLUG[s] for s in FRONT if home(s)]
+        pick = here
+    else:
+        here = written(key)
+        pick = [B.BY_SLUG[s] for s in SHELF.get(key, []) if home(s)] or here[:6]
+    n = len(pick)
+    gap, sc = (36, .95) if n <= 4 else (30, .82) if n <= 6 else (27, .76)
+    xs = [200 + gap * (i - (n - 1) / 2) for i in range(n)]
     shown = ''
-    for x, r in zip(xs, here):
+    for x, r in zip(xs, pick):
         if r[1] == 'makers-mark':
-            shown += generic_bottle(x, COUNTER, .95, swap='makers-bottle-sm')
+            shown += generic_bottle(x, COUNTER, sc, swap='makers-bottle-sm')
         else:
-            shown += at(x, COUNTER, bottle_art(B.PAGES[r[1]]['art']), .95)
-    waiting = ''.join(at(x, COUNTER, bottle(shape, color, '?'), sc) for x, shape, color, sc in
-                      ((112, 'wine', '#6b3326', .7), (138, 'tall', '#cfe6df', .72), (276, 'spirit', '#c98a3c', .7), (302, 'liqueur', '#b8621f', .74)))
-    glow = wash(f'<ellipse cx="200" cy="{COUNTER - 30}" rx="{30 + 20 * len(xs)}" ry="48" fill="#f6e3a8" opacity=".6"/>')
+            a = B.PAGES[r[1]]['art']
+            shown += at(x, COUNTER, bottle_art(a), size(a, sc))
+    more = len([r for r in B.ROSTER if key in (None, r[2]) and home(r[1])]) < len([r for r in B.ROSTER if key in (None, r[2])])
+    waiting = ''.join(at(x, COUNTER, bottle(shape, color, '?'), s) for x, shape, color, s in
+                      ((112, 'wine', '#6b3326', .7), (138, 'tall', '#cfe6df', .72), (276, 'spirit', '#c98a3c', .7), (302, 'liqueur', '#b8621f', .74))) if more and n <= 4 else ''
+    glow = wash(f'<ellipse cx="200" cy="{COUNTER - 30}" rx="{40 + gap * (n - 1) / 2:g}" ry="48" fill="#f6e3a8" opacity=".6"/>')
     sp = sparkle(150, 64, 5.5, 'twinkle') + sparkle(250, 56, 5, 'twinkle d2') + sparkle(232, 112, 4, 'twinkle d3')
-    names = name_list([r[0] for r in here])
-    return svg_view(backbar + counter + glow + waiting + shown + sp,
-                    f'The {CAT[key]} shelf: {names} on the bar in a pool of light, more bottles with question marks on their labels beside them', '84 24 232 150')
+    names = name_list([r[0] for r in pick])
+    rest = ', more bottles with question marks on their labels beside them' if waiting else ''
+    where = f'The {CAT[key]} shelf' if key else "The back bar's shelves of bottles. On the bar in front"
+    return svg_view(backbar + counter + glow + waiting + shown + sp, f'{where}: {names} in a pool of light{rest}', '84 24 232 150')
 
 
 def write_category(key):
@@ -267,6 +351,7 @@ def spirits_list():
           '  <nav class="end-doors" aria-label="Where next">', '    <p class="back"><a href="@home">← Back to The Bar</a></p>', '  </nav>', '</div>']
     story = '\n'.join(s) + '\n'
     (SL / 'story.html').write_text(story)
+    (SL / 'scenes' / 'shelf.svg').write_text(shelf_scene(None) + '\n')
     head = ['# The Spirits List: copy', '',
             '# One line per line of text on the page, in order. Illustrations are not included.',
             '# Written by tools/art/bottle_pages.py from tools/art/bottles.py.',

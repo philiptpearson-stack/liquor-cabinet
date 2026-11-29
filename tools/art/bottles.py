@@ -7,8 +7,9 @@ PAGES holds the bottles that have a page: the cabinet card, the bottle's story, 
 drinks on our menu it goes in. bottle_pages.py builds them (python3 tools/art/bottle_pages.py).
 Maker's Mark has its own hand-built pages (makers-mark/); it's listed here so it shows on the Spirits List and in its family.
 
-Nov 28 2026: CLAUDE'S DRAFTS, waiting on Philip: everything in PAGES. Facts were checked against the sources in each
-bottle's 'sources' (see its copy.md).
+Nov 28 2026: CLAUDE'S DRAFTS, waiting on Philip: everything in PAGES. Jameson, Cointreau and Woodford Reserve (below) were
+checked against the sources in each bottle's 'sources' (see its copy.md). The other 75 (bottle_words_whiskey.py and
+bottle_words_more.py, merged in at the bottom) were written from memory, and get checked before they go live.
 """
 
 CATEGORIES = [   # the Spirits List's sections, in order: each a door on the Spirits List, with its own page of bottles (Philip, Nov 28)
@@ -213,3 +214,12 @@ PAGES = {
                  ('Woodford Reserve (VinePair)', 'https://vinepair.com/articles/woodford-reserve-kentucky-bourbon/')],
     ),
 }
+
+
+# ---------------------------------------------------------------------- the rest of the list (Claude's drafts from memory, Nov 28)
+import bottle_words_whiskey as _whiskey, bottle_words_more as _more
+for _words in (_whiskey.PAGES, _more.PAGES):
+    for _slug, _page in _words.items():
+        assert _slug in BY_SLUG and _slug not in PAGES and _slug not in HOME, _slug
+        PAGES[_slug] = _page
+assert set(PAGES) | set(HOME) == set(BY_SLUG), sorted(set(BY_SLUG) - set(PAGES) - set(HOME))

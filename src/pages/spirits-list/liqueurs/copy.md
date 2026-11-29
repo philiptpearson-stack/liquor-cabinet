@@ -7,8 +7,22 @@
 The Spirits List: Liqueurs.
 These are the Liqueurs bottles.
 Pick one, and I'll tell you its story.
+Diageo
+Baileys
 Rémy Cointreau
 Cointreau
-8 more bottles
-Coming soon
+Sazerac
+Fireball
+Campari Group
+Grand Marnier
+Chartreuse (the Carthusian monks)
+Green Chartreuse
+Sazerac
+Grind
+Pernod Ricard
+Kahlúa
+Luxardo
+Luxardo Maraschino
+Bacardi
+St-Germain
 ← Back to the Spirits List

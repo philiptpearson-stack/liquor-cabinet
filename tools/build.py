@@ -47,6 +47,7 @@ def page_words(story: str) -> list[str]:
                                                              ''.join(re.findall(r'<figcaption\b.*?</figcaption>', m.group(0), flags=re.S))) + '\n', story, flags=re.S)
     s = re.sub(r'<svg\b.*?</svg>', '', s, flags=re.S)          # door icons
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    s = re.sub(r'<a class="inline-go in-sentence"[^>]*>(.*?)</a>', r'\1', s, flags=re.S)   # a link inside a sentence stays in the sentence
     s = re.sub(r'<br\s*/?>', '\n', s)
     s = re.sub(rf'</({BLOCK})>', '\n', s)
     s = re.sub(rf'<({BLOCK})\b[^>]*>', '\n', s)
