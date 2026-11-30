@@ -16,7 +16,9 @@ Makes − 1 + drink
 ¼ oz Bénédictine
 2 dashes Peychaud's bitters
 2 dashes Angostura bitters
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** lemon twist
 *Another* New Orleans Classic??
 How many all-time classics does one city get?
@@ -34,7 +36,9 @@ Makes − 1 + drink
 ¼ oz Bénédictine
 2 dashes Peychaud's bitters
 2 dashes Angostura bitters
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** lemon twist
 **Combine ingredients.** Add everything to a mixing glass.
 **Stir.** Fill with ice and stir until the drink is good and cold. Then, stir longer! (Seriously. You need some of that ice to melt. Water softens the alcohol-bite and brings the drink into **balance.** *Dilution is part of the recipe.*)

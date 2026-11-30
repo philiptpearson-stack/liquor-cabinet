@@ -13,7 +13,8 @@ Makes − 1 + drink
 1 oz green crème de menthe
 1 oz white crème de cacao
 1 oz heavy cream
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a sprig of mint
 Famous cocktail writer David Embury called it “strictly vile.”
 Seems kinda harsh for a mint chocolate dessert drink.
@@ -28,7 +29,8 @@ Makes − 1 + drink
 1 oz green crème de menthe
 1 oz white crème de cacao
 1 oz heavy cream
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a sprig of mint
 **Combine ingredients.** Add the crème de menthe, crème de cacao and cream to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

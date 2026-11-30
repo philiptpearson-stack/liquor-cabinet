@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz Aperol
 ¾ oz Amaro Nonino
 ¾ oz lemon juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** none (or a tiny paper plane)
 It flies like paper.
 Gets high like planes.
@@ -28,7 +29,8 @@ Makes − 1 + drink
 ¾ oz Aperol
 ¾ oz Amaro Nonino
 ¾ oz lemon juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** none (or a tiny paper plane)
 **Combine ingredients.** Equal parts bourbon, Aperol, Amaro Nonino and lemon juice, into your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

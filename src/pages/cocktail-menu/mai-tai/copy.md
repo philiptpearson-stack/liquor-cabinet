@@ -16,7 +16,9 @@ Makes − 1 + drink
 ½ oz orgeat (almond syrup)
 ¼ oz
 simple syrup
-**Glass:** rocks, over crushed ice
+**Glass:**
+rocks
+, over crushed ice
 **Garnish:** mint sprig and a lime wedge
 Orgeat: grab a bottle at a good liquor store. Look for one made with real almonds.
 Turns out, it's not that big pint of pineapple juice and grenadine people used to chug in the '90s.
@@ -35,7 +37,9 @@ Makes − 1 + drink
 ½ oz orgeat (almond syrup)
 ¼ oz
 simple syrup
-**Glass:** rocks, over crushed ice
+**Glass:**
+rocks
+, over crushed ice
 **Garnish:** mint sprig and a lime wedge
 Orgeat: grab a bottle at a good liquor store. Look for one made with real almonds.
 **Combine ingredients.** Add the rum, lime juice, orange liqueur, orgeat and simple syrup to your shaker.

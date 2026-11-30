@@ -16,7 +16,8 @@ Makes − 1 + drink
 homemade grenadine
 1 oz lemon juice
 1 egg white
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 Homemade grenadine: the recipe's on our
 syrups page
@@ -37,7 +38,8 @@ Makes − 1 + drink
 homemade grenadine
 1 oz lemon juice
 1 egg white
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 Homemade grenadine: the recipe's on our
 syrups page

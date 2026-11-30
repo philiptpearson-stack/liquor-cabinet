@@ -16,7 +16,9 @@ Makes − 1 + drink
 simple syrup
 1 pinch salt
 4 oz grapefruit soda
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** grapefruit wedge
 “Tequila Has Appeala with Squirt.”
 Yep.
@@ -32,7 +34,9 @@ Makes − 1 + drink
 simple syrup
 1 pinch salt
 4 oz grapefruit soda
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** grapefruit wedge
 **Combine ingredients.** Add the tequila, lime juice, simple syrup and a pinch of salt to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

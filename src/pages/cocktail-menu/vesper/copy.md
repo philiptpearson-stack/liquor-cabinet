@@ -13,7 +13,8 @@ Makes − 1 + drink
 1 ½ oz gin
 ½ oz vodka
 ¼ oz Lillet Blanc
-**Glass:** martini glass
+**Glass:**
+martini glass
 **Garnish:** a long, thin lemon peel
 Speaking of James Bond:
 In Casino Royale, Bond orders gin, vodka, and Kina Lillet. He wants it shaken ice-cold, with a big strip of lemon peel. He calls it a Vesper.
@@ -28,7 +29,8 @@ Makes − 1 + drink
 1 ½ oz gin
 ½ oz vodka
 ¼ oz Lillet Blanc
-**Glass:** martini glass
+**Glass:**
+martini glass
 **Garnish:** a long, thin lemon peel
 **Combine ingredients.** Add the gin, vodka and Lillet Blanc to a mixing glass.
 **Stir.** Fill with ice and stir until the drink is good and cold. Then, stir longer! (Seriously. You need some of that ice to melt. Water softens the alcohol-bite and brings the drink into **balance.** *Dilution is part of the recipe.*)

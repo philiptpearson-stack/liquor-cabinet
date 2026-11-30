@@ -14,7 +14,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 1 oz lemon juice
-**Glass:** martini glass, with a sugared rim
+**Glass:**
+martini glass
+, with a sugared rim
 **Garnish:** lemon twist
 Superfine sugar sticks to the rim best.
 The QUEEN of the 1990s (at TGI Friday's)
@@ -32,7 +34,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 1 oz lemon juice
-**Glass:** martini glass, with a sugared rim
+**Glass:**
+martini glass
+, with a sugared rim
 **Garnish:** lemon twist
 Superfine sugar sticks to the rim best.
 **Sugar the rim.** Rub a lemon wedge around the outside of the rim of a chilled martini glass, then roll it in sugar.

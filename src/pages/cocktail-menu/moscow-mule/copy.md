@@ -15,7 +15,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** copper mug, over ice
+**Glass:**
+copper mug
+, over ice
 **Garnish:** lime wedge
 Introducing...vodka!
 Before 1941, vodka was a hard sell in America.
@@ -31,7 +33,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** copper mug, over ice
+**Glass:**
+copper mug
+, over ice
 **Garnish:** lime wedge
 **Combine ingredients.** Add the vodka, lime juice and simple syrup to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

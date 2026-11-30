@@ -286,6 +286,20 @@ def syrup_linked(text):
     return text
 
 
+# the glass on every recipe card links to its card on Which Glass Is Which? (Philip, Nov 30); first match wins
+GLASS_SPOTS = {'rocks': ['rocks glass', 'rocks'], 'coupe': ['coupe'], 'highball': ['collins glass', 'highball', 'tall glass'],
+               'martini': ['martini glass', 'cocktail glass'], 'flute': ['Champagne flute'], 'wine': ['wine glass'], 'mug': ['mug'],
+               'hurricane': ['hurricane glass'], 'buena-vista': ['Buena Vista glass', 'Irish coffee glass'], 'julep-cup': ['julep cup'],
+               'copper-mug': ['copper mug']}
+
+
+def glass_linked(d, text):
+    for words in GLASS_SPOTS[d['glass']]:
+        if words in text:
+            return text.replace(words, f'<a href="@page:cocktails-how-to/glasses#{d["glass"]}">{words}</a>', 1)
+    raise ValueError(f'{d["slug"]}: no glass to link in {text!r}')
+
+
 def recipe_card(d):
     """The recipe at a glance: amounts (scalable), glass and garnish."""
     c = [f'  <section class="recipe-card" aria-label="Recipe: {d["name"]}">',
@@ -295,7 +309,7 @@ def recipe_card(d):
          '    <ul class="rc-list">']
     c += ['      ' + amt(r[0], r[1], syrup_linked(r[2])) for r in d['recipe']]
     gl, gn = d['glass_line']
-    c += ['    </ul>', f'    <p class="rc-glass"><b>Glass:</b> {gl}<br><b>Garnish:</b> {gn}</p>']
+    c += ['    </ul>', f'    <p class="rc-glass"><b>Glass:</b> {glass_linked(d, gl)}<br><b>Garnish:</b> {gn}</p>']
     if d.get('note'):   # one note, or a few (the Pink Lady: the grenadine, then the egg white)
         c += [f'    <p class="rc-note">{n}</p>' for n in ([d['note']] if isinstance(d['note'], str) else d['note'])]
     return c + ['  </section>']

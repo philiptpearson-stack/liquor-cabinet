@@ -15,7 +15,8 @@ Makes − 1 + drink
 simple syrup
 1 oz lemon juice
 1 egg white
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 Pasteurized egg whites (from a carton) work just as well as fresh. For a vegan foam, swap in ¾ oz aquafaba, the liquid from a can of chickpeas.
 The Golden Ratio in a glass.
@@ -36,7 +37,8 @@ Makes − 1 + drink
 simple syrup
 1 oz lemon juice
 1 egg white
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 Pasteurized egg whites (from a carton) work just as well as fresh. For a vegan foam, swap in ¾ oz aquafaba, the liquid from a can of chickpeas.
 **Combine ingredients.** Add everything to your shaker.

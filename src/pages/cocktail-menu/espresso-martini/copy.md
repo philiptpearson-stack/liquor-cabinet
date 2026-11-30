@@ -13,7 +13,8 @@ Makes − 1 + drink
 2 oz vodka
 1 oz fresh espresso, cooled
 ¾ oz Grind Espresso Liqueur (or another coffee liqueur)
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** three coffee beans
 Supposedly invented for a famous runway model.
 Her name is still a secret.
@@ -27,7 +28,8 @@ Makes − 1 + drink
 2 oz vodka
 1 oz fresh espresso, cooled
 ¾ oz Grind Espresso Liqueur (or another coffee liqueur)
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** three coffee beans
 **Combine ingredients.** Add the vodka, espresso and Grind to your shaker.
 **Shake, hard.** Add ice and shake as hard as you can. That's what makes the foam.

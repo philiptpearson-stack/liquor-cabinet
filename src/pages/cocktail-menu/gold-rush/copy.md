@@ -14,7 +14,9 @@ Makes − 1 + drink
 1 oz
 honey syrup
 1 oz lemon juice
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** lemon wheel
 Honey syrup: the recipe's on our
 syrups page
@@ -31,7 +33,9 @@ Makes − 1 + drink
 1 oz
 honey syrup
 1 oz lemon juice
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** lemon wheel
 Honey syrup: the recipe's on our
 syrups page

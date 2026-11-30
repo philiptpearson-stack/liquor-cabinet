@@ -15,7 +15,8 @@ Makes − 1 + drink
 simple syrup
 1 oz cranberry juice
 3 oz 7UP
-**Glass:** cocktail glass
+**Glass:**
+cocktail glass
 **Garnish:** a sugared rim
 Click your heels
 three times.
@@ -30,7 +31,8 @@ Makes − 1 + drink
 simple syrup
 1 oz cranberry juice
 3 oz 7UP
-**Glass:** cocktail glass
+**Glass:**
+cocktail glass
 **Garnish:** a sugared rim
 **Sugar the rim.** Rub a lime wedge around the outside of the rim of a chilled cocktail glass, then roll it in sugar.
 **Combine ingredients.** Add the lime juice, simple syrup and cranberry juice to your shaker.

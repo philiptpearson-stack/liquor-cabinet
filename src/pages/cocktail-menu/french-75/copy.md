@@ -15,7 +15,8 @@ Makes − 1 + drink
 simple syrup
 ½ oz lemon juice
 3 oz Champagne, or another dry sparkling wine
-**Glass:** Champagne flute
+**Glass:**
+Champagne flute
 **Garnish:** lemon twist
 The French 75 is a little gin sour, with bubbles on top!
 *Seriously.*
@@ -30,7 +31,8 @@ Makes − 1 + drink
 simple syrup
 ½ oz lemon juice
 3 oz Champagne, or another dry sparkling wine
-**Glass:** Champagne flute
+**Glass:**
+Champagne flute
 **Garnish:** lemon twist
 **Combine ingredients.** Add the gin, simple syrup and lemon juice to your shaker.
 **Shake.** Add ice and shake until cold.

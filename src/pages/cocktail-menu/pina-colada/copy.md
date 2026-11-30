@@ -14,7 +14,9 @@ Makes − 1 + drink
 1 ½ oz cream of coconut (like Coco López)
 2 oz pineapple juice
 ½ oz lime juice
-**Glass:** highball, over crushed ice
+**Glass:**
+highball
+, over crushed ice
 **Garnish:** a pineapple wedge and a cherry
 Important Note: you want cream of coconut — like Coco López. Not coconut milk, and not coconut cream. They're different!
 As Puerto Rican as Bad Bunny.
@@ -31,7 +33,9 @@ Makes − 1 + drink
 1 ½ oz cream of coconut (like Coco López)
 2 oz pineapple juice
 ½ oz lime juice
-**Glass:** highball, over crushed ice
+**Glass:**
+highball
+, over crushed ice
 **Garnish:** a pineapple wedge and a cherry
 Important Note: you want cream of coconut — like Coco López. Not coconut milk, and not coconut cream. They're different!
 **Combine ingredients.** Add the rum, cream of coconut, pineapple juice and lime juice to your shaker.

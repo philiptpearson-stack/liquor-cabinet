@@ -14,7 +14,8 @@ Makes − 1 + drink
 1 oz
 honey syrup
 1 oz lemon juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** lemon twist
 Honey syrup: the recipe's on our
 syrups page
@@ -30,7 +31,8 @@ Makes − 1 + drink
 1 oz
 honey syrup
 1 oz lemon juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** lemon twist
 Honey syrup: the recipe's on our
 syrups page

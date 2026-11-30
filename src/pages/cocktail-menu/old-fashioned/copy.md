@@ -16,7 +16,9 @@ demerara simple
 , to taste
 4 dashes Angostura bitters
 2 dashes orange bitters
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** orange peel
 Demerara simple: the recipe's on our
 syrups page
@@ -45,7 +47,9 @@ demerara simple
 , to taste
 4 dashes Angostura bitters
 2 dashes orange bitters
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** orange peel
 Demerara simple: the recipe's on our
 syrups page

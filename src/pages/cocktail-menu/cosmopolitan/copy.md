@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz orange liqueur
 ¾ oz lime juice
 ½ oz cranberry juice
-**Glass:** martini glass
+**Glass:**
+martini glass
 **Garnish:** lime wedge
 Believe it or not, the Cosmo actually had a life before** Sex and the City made it a household name.
 It was invented in 1988 at the Odeon in Tribeca — the same bar that hosted Lorne Michaels' SNL after-parties (*!!!*).
@@ -29,7 +30,8 @@ Makes − 1 + drink
 ¾ oz orange liqueur
 ¾ oz lime juice
 ½ oz cranberry juice
-**Glass:** martini glass
+**Glass:**
+martini glass
 **Garnish:** lime wedge
 **Combine ingredients.** Add the citrus vodka, orange liqueur, lime juice and cranberry juice to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

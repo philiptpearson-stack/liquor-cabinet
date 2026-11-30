@@ -15,7 +15,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lime wheel
 The original Moscow Mule!
 *Really.*
@@ -32,7 +34,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lime wheel
 **Combine ingredients.** Add the Scotch, lime juice and simple syrup to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

@@ -13,7 +13,8 @@ Makes − 1 + drink
 2 oz rye whiskey (or bourbon)
 1 oz sweet vermouth
 4 dashes Angostura bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 It's how the Old Fashioned got its name.
 No, *really.* It is.
@@ -36,7 +37,8 @@ Makes − 1 + drink
 2 oz rye whiskey (or bourbon)
 1 oz sweet vermouth
 4 dashes Angostura bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** cherry
 **Combine ingredients.** Add the whiskey, sweet vermouth and bitters to a mixing glass.
 **Stir.** Fill with ice and stir until the drink is good and cold. Then, stir longer! (Seriously. You need some of that ice to melt. Water softens the alcohol-bite and brings the drink into **balance.** *Dilution is part of the recipe.*)

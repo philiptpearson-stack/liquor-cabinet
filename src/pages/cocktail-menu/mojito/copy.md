@@ -16,7 +16,9 @@ Makes − 1 + drink
 simple syrup
 8 mint leaves
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** mint sprig and a lime wheel
 Only took about 75 years to become an overnight sensation.
 The first known Mojito recipe was printed in Havana in 1927. By 1931, it was on the menu in Havana bars famous with American tourists.
@@ -35,7 +37,9 @@ Makes − 1 + drink
 simple syrup
 8 mint leaves
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** mint sprig and a lime wheel
 **Mint, lime and sugar.** Add the mint leaves, lime juice and simple syrup to a tall glass.
 **Muddle, gently.** Press the mint a few times, just enough to wake it up. Don't shred it.

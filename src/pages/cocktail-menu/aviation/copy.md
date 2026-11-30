@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz lemon juice
 ½ oz maraschino liqueur
 ¼ oz crème de violette
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 Born in 1916, when airplanes were still a *thrill.*
 The Aviation's signature ingredient is crème de violette — a purple liqueur made from violets.
@@ -31,7 +32,8 @@ Makes − 1 + drink
 ¾ oz lemon juice
 ½ oz maraschino liqueur
 ¼ oz crème de violette
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 **Combine ingredients.** Add the gin, lemon juice, maraschino and crème de violette to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

@@ -14,7 +14,8 @@ Makes − 1 + drink
 1 oz lemon juice
 1 oz
 homemade grenadine
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** lemon twist
 Homemade grenadine: the recipe's on our
 syrups page
@@ -31,7 +32,8 @@ Makes − 1 + drink
 1 oz lemon juice
 1 oz
 homemade grenadine
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** lemon twist
 Homemade grenadine: the recipe's on our
 syrups page

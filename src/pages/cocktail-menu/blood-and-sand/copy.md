@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz sweet vermouth
 ¾ oz cherry liqueur (like Cherry Heering)
 ¾ oz orange juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** an orange twist
 Okay, here's the thing.
 People either like it, or they really don't.
@@ -32,7 +33,8 @@ Makes − 1 + drink
 ¾ oz sweet vermouth
 ¾ oz cherry liqueur (like Cherry Heering)
 ¾ oz orange juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** an orange twist
 **Combine ingredients.** Equal parts Scotch, sweet vermouth, cherry liqueur and orange juice, into your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

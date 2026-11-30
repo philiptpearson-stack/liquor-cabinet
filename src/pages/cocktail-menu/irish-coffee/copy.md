@@ -14,7 +14,9 @@ Makes − 1 + drink
 2 white sugar cubes
 1 ¼ oz Irish whiskey
 1 oz heavy cream, lightly whipped
-**Glass:** a warmed Buena Vista glass (a 6 oz stemmed goblet)
+**Glass:** a warmed
+Buena Vista glass
+(a 6 oz stemmed goblet)
 **Garnish:** none (the cream is the show)
 Look — there's a fun story about the origins of the Irish Coffee.
 It involves the Irish coast and some American tourists and a guy named Sheridan and his little coffee experiment.
@@ -38,7 +40,9 @@ Makes − 1 + drink
 2 white sugar cubes
 1 ¼ oz Irish whiskey
 1 oz heavy cream, lightly whipped
-**Glass:** a warmed Buena Vista glass (a 6 oz stemmed goblet)
+**Glass:** a warmed
+Buena Vista glass
+(a 6 oz stemmed goblet)
 **Garnish:** none (the cream is the show)
 **Coffee.** Warm the glass with hot water first, and pour it out. Then fill it about two-thirds with hot coffee.
 **Sugar.** Drop in two white sugar cubes, and stir until they dissolve.

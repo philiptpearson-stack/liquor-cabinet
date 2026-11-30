@@ -15,7 +15,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lime wedge
 According to Goslings Rum Company:
 It's storm clouds in a glass.
@@ -36,7 +38,9 @@ Makes − 1 + drink
 ¾ oz
 simple syrup
 4 oz ginger beer
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lime wedge
 **Fill with ice.** Fill a highball glass with ice.
 **Lime, simple and ginger beer.** Pour in the lime juice and simple syrup, then top with the ginger beer.

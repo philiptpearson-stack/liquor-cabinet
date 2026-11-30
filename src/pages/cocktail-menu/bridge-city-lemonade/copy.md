@@ -14,7 +14,9 @@ Makes − 1 + drink
 1 oz
 homemade grenadine
 3 oz soda water (or your favorite fizzy water)
-**Glass:** collins glass, over ice
+**Glass:**
+collins glass
+, over ice
 **Garnish:** a lemon wheel
 Homemade grenadine: the recipe's on our
 syrups page
@@ -33,7 +35,9 @@ Makes − 1 + drink
 1 oz
 homemade grenadine
 3 oz soda water (or your favorite fizzy water)
-**Glass:** collins glass, over ice
+**Glass:**
+collins glass
+, over ice
 **Garnish:** a lemon wheel
 Homemade grenadine: the recipe's on our
 syrups page

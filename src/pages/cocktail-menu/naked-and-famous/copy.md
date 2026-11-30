@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz yellow Chartreuse
 ¾ oz Aperol
 ¾ oz lime juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** none
 “It's my sluttiest recipe ever.”
 That's bartender Joaquín Simó's assessment of how widely his Naked and Famous has traveled, since he invented it in 2011 at New York's Death & Co.
@@ -29,7 +30,8 @@ Makes − 1 + drink
 ¾ oz yellow Chartreuse
 ¾ oz Aperol
 ¾ oz lime juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** none
 **Combine ingredients.** Equal parts mezcal, yellow Chartreuse, Aperol and lime juice, into your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

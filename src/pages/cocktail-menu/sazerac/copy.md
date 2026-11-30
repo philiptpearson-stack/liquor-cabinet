@@ -16,7 +16,9 @@ simple syrup
 , to taste
 3 dashes Peychaud's bitters
 ¼ oz absinthe, to rinse the glass
-**Glass:** chilled rocks glass, no ice
+**Glass:** chilled
+rocks glass
+, no ice
 **Garnish:** lemon peel
 The official cocktail of New Orleans.
 *By a vote of 62 to 33.*
@@ -34,7 +36,9 @@ simple syrup
 , to taste
 3 dashes Peychaud's bitters
 ¼ oz absinthe, to rinse the glass
-**Glass:** chilled rocks glass, no ice
+**Glass:** chilled
+rocks glass
+, no ice
 **Garnish:** lemon peel
 **Rinse the glass.** Pour a splash of absinthe into a chilled rocks glass, swirl it to coat, and pour out the rest.
 **Combine ingredients.** Add the rye, simple syrup and Peychaud's bitters to a mixing glass.

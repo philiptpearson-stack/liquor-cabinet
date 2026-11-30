@@ -16,7 +16,9 @@ Makes − 1 + drink
 ½ oz lime juice
 ½ oz
 demerara syrup
-**Glass:** rocks, over ice
+**Glass:**
+rocks
+, over ice
 **Garnish:** a pineapple wedge
 Demerara syrup: the recipe's on our
 syrups page
@@ -36,7 +38,9 @@ Makes − 1 + drink
 ½ oz lime juice
 ½ oz
 demerara syrup
-**Glass:** rocks, over ice
+**Glass:**
+rocks
+, over ice
 **Garnish:** a pineapple wedge
 Demerara syrup: the recipe's on our
 syrups page

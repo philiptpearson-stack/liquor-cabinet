@@ -13,7 +13,9 @@ Makes − 1 + drink
 4 lime wedges (half a lime)
 2 tsp sugar
 2 oz cachaça
-**Glass:** rocks, over crushed ice
+**Glass:**
+rocks
+, over crushed ice
 **Garnish:** a lime wedge
 The Little Hillbilly?
 Yup.
@@ -29,7 +31,9 @@ Makes − 1 + drink
 4 lime wedges (half a lime)
 2 tsp sugar
 2 oz cachaça
-**Glass:** rocks, over crushed ice
+**Glass:**
+rocks
+, over crushed ice
 **Garnish:** a lime wedge
 **Limes and sugar.** Cut half a lime into wedges, and drop them into a rocks glass with the sugar.
 **Muddle.** Press the limes firmly into the sugar, to squeeze out the juice and the oils from the peel. Don't pulverize them.

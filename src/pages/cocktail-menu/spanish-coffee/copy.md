@@ -15,7 +15,9 @@ Makes − 1 + drink
 1 ½ oz coffee liqueur
 3 oz hot coffee
 1 oz heavy cream, lightly whipped
-**Glass:** Irish coffee glass, sugar-rimmed
+**Glass:**
+Irish coffee glass
+, sugar-rimmed
 **Garnish:** grated nutmeg on the cream
 Careful with the fire: light it on a flat, heatproof surface, away from anything that burns. And never pour more rum into a lit glass.
 Coffee, booze and fire.
@@ -36,7 +38,9 @@ Makes − 1 + drink
 1 ½ oz coffee liqueur
 3 oz hot coffee
 1 oz heavy cream, lightly whipped
-**Glass:** Irish coffee glass, sugar-rimmed
+**Glass:**
+Irish coffee glass
+, sugar-rimmed
 **Garnish:** grated nutmeg on the cream
 Careful with the fire: light it on a flat, heatproof surface, away from anything that burns. And never pour more rum into a lit glass.
 **Sugar the rim.** Rub a lime wedge around the rim of an Irish coffee glass, then dip it in sugar.

@@ -16,7 +16,9 @@ simple syrup
 1 oz lime juice
 6 mint leaves
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** mint sprig
 Chicago's Prohibition Mojito?
 Maybe!!
@@ -34,7 +36,9 @@ simple syrup
 1 oz lime juice
 6 mint leaves
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** mint sprig
 **Combine ingredients.** Add the gin, simple syrup, lime juice and mint leaves to your shaker.
 **Shake.** Add ice and shake hard. It wakes up the mint.

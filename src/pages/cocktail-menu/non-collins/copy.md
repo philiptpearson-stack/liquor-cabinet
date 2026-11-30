@@ -14,7 +14,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 3 oz soda water (or your favorite fizzy water)
-**Glass:** collins glass, over ice
+**Glass:**
+collins glass
+, over ice
 **Garnish:** a lemon wheel
 A Tom Collins,
 *minus the gin.*
@@ -29,7 +31,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 3 oz soda water (or your favorite fizzy water)
-**Glass:** collins glass, over ice
+**Glass:**
+collins glass
+, over ice
 **Garnish:** a lemon wheel
 **Combine ingredients.** Add the lemon juice and simple syrup to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

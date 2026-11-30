@@ -15,7 +15,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lemon wheel and a cherry
 A drink named after a prank??
 He was a guy who didn't even exist.
@@ -32,7 +34,9 @@ Makes − 1 + drink
 1 oz
 simple syrup
 2 oz soda water
-**Glass:** highball, over ice
+**Glass:**
+highball
+, over ice
 **Garnish:** lemon wheel and a cherry
 **Combine ingredients.** Add the gin, lemon juice and simple syrup to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

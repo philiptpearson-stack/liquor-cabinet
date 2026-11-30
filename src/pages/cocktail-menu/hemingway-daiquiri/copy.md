@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz lime juice
 ½ oz grapefruit juice
 ¼ oz maraschino liqueur
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a lime wheel
 Take out the sugar and double the rum.
 That's what Ernest Hemingway asked for at Havana's El Floridita, back in the 1930s.
@@ -32,7 +33,8 @@ Makes − 1 + drink
 ¾ oz lime juice
 ½ oz grapefruit juice
 ¼ oz maraschino liqueur
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a lime wheel
 **Combine ingredients.** Add the rum, lime juice, grapefruit juice and maraschino to your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

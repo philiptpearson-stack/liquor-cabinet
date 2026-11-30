@@ -15,7 +15,9 @@ Makes − 1 + drink
 ¾ oz Lillet Blanc
 ¾ oz lemon juice
 ¼ oz absinthe, to rinse the glass
-**Glass:** coupe, rinsed with absinthe
+**Glass:**
+coupe
+, rinsed with absinthe
 **Garnish:** an orange twist
 The classic hangover cure:
 *Get drunk again!*
@@ -35,7 +37,9 @@ Makes − 1 + drink
 ¾ oz Lillet Blanc
 ¾ oz lemon juice
 ¼ oz absinthe, to rinse the glass
-**Glass:** coupe, rinsed with absinthe
+**Glass:**
+coupe
+, rinsed with absinthe
 **Garnish:** an orange twist
 **Rinse the glass.** Pour a splash of absinthe into a chilled coupe, swirl it to coat, and pour out the rest.
 **Combine ingredients.** Equal parts gin, orange liqueur, Lillet Blanc and lemon juice, into your shaker.

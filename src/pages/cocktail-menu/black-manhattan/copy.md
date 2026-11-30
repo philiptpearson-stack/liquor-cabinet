@@ -14,7 +14,8 @@ Makes − 1 + drink
 1 oz Averna
 1 dash Angostura bitters
 1 dash orange bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 A Manhattan,
 but *DARK.*
@@ -29,7 +30,8 @@ Makes − 1 + drink
 1 oz Averna
 1 dash Angostura bitters
 1 dash orange bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 **Combine ingredients.** Add the rye, Averna and both bitters to a mixing glass.
 **Stir.** Fill with ice and stir until the drink is good and cold. Then, stir longer! (Seriously. You need some of that ice to melt. Water softens the alcohol-bite and brings the drink into **balance.** *Dilution is part of the recipe.*)

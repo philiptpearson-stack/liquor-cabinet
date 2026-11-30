@@ -14,7 +14,8 @@ Makes − 1 + drink
 ¾ oz green Chartreuse
 ¾ oz maraschino liqueur
 ¾ oz lime juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 Lost for generations.
 Found in Seattle.
@@ -37,7 +38,8 @@ Makes − 1 + drink
 ¾ oz green Chartreuse
 ¾ oz maraschino liqueur
 ¾ oz lime juice
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a cherry
 **Combine ingredients.** Equal parts gin, green Chartreuse, maraschino liqueur and lime juice, into your shaker.
 **Shake.** Add ice and shake hard, until frosty cold.

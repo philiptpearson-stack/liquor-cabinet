@@ -14,7 +14,9 @@ Makes − 1 + drink
 2 oz lemon juice
 2 oz
 passion fruit syrup
-**Glass:** hurricane glass, over ice
+**Glass:**
+hurricane glass
+, over ice
 **Garnish:** an orange slice and a cherry
 Can't find passion fruit syrup? Make your own: the recipe's on our
 syrups page
@@ -34,7 +36,9 @@ Makes − 1 + drink
 2 oz lemon juice
 2 oz
 passion fruit syrup
-**Glass:** hurricane glass, over ice
+**Glass:**
+hurricane glass
+, over ice
 **Garnish:** an orange slice and a cherry
 Can't find passion fruit syrup? Make your own: the recipe's on our
 syrups page

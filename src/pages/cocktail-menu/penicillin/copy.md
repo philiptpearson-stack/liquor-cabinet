@@ -15,7 +15,9 @@ Makes − 1 + drink
 ¾ oz
 honey-ginger syrup
 ¼ oz Islay Scotch, to float
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** candied ginger
 Honey-ginger syrup: the recipe's on our
 syrups page
@@ -32,7 +34,9 @@ Makes − 1 + drink
 ¾ oz
 honey-ginger syrup
 ¼ oz Islay Scotch, to float
-**Glass:** rocks, over one big ice cube
+**Glass:**
+rocks
+, over one big ice cube
 **Garnish:** candied ginger
 Honey-ginger syrup: the recipe's on our
 syrups page

@@ -14,7 +14,8 @@ Makes − 1 + drink
 ½ oz honey (about a tablespoon; not syrup)
 ½ oz lemon juice
 4 oz hot water
-**Glass:** a warm mug
+**Glass:** a warm
+mug
 **Garnish:** a cinnamon stick and an orange peel studded with cloves
 Long before the Toddy was lemon-y,
 And *long* before it got its cinnamon stick,
@@ -34,7 +35,8 @@ Makes − 1 + drink
 ½ oz honey (about a tablespoon; not syrup)
 ½ oz lemon juice
 4 oz hot water
-**Glass:** a warm mug
+**Glass:** a warm
+mug
 **Garnish:** a cinnamon stick and an orange peel studded with cloves
 **Honey, bourbon and lemon.** Add them to a warm mug.
 **Top with hot water.** Just off the boil.

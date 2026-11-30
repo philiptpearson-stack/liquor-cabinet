@@ -13,7 +13,9 @@ Makes − 1 + drink
 1 ½ oz Campari
 1 ½ oz sweet vermouth
 3 oz soda water
-**Glass:** tall glass, over ice
+**Glass:**
+tall glass
+, over ice
 **Garnish:** an orange wheel
 Before the Negroni,
 there was the Americano.
@@ -30,7 +32,9 @@ Makes − 1 + drink
 1 ½ oz Campari
 1 ½ oz sweet vermouth
 3 oz soda water
-**Glass:** tall glass, over ice
+**Glass:**
+tall glass
+, over ice
 **Garnish:** an orange wheel
 **Ice.** Fill a tall glass with ice.
 **Campari and sweet vermouth.** Equal parts, right over the ice.

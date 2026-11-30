@@ -16,7 +16,8 @@ Makes − 1 + drink
 simple syrup
 1 egg white
 3 drops Angostura bitters, on top
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a few drops of Angostura bitters on the foam
 Pasteurized egg whites (from a carton) work just as well as fresh. For a vegan foam, swap in ¾ oz aquafaba, the liquid from a can of chickpeas.
 It's a Whiskey Sour, but Peru!
@@ -33,7 +34,8 @@ Makes − 1 + drink
 simple syrup
 1 egg white
 3 drops Angostura bitters, on top
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** a few drops of Angostura bitters on the foam
 Pasteurized egg whites (from a carton) work just as well as fresh. For a vegan foam, swap in ¾ oz aquafaba, the liquid from a can of chickpeas.
 **Combine ingredients.** Add the pisco, lime juice, simple syrup and egg white to your shaker.

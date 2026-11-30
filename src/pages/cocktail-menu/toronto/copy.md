@@ -15,7 +15,8 @@ Makes − 1 + drink
 ¼ oz
 simple syrup
 2 dashes Angostura bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** an orange twist
 It's *one* way to approach Fernet.
 You know Fernet, right?
@@ -34,7 +35,8 @@ Makes − 1 + drink
 ¼ oz
 simple syrup
 2 dashes Angostura bitters
-**Glass:** coupe
+**Glass:**
+coupe
 **Garnish:** an orange twist
 **Combine ingredients.** Add the rye, Fernet-Branca, simple syrup and bitters to a mixing glass.
 **Stir.** Fill with ice and stir until the drink is good and cold. Then, stir longer! (Seriously. You need some of that ice to melt. Water softens the alcohol-bite and brings the drink into **balance.** *Dilution is part of the recipe.*)

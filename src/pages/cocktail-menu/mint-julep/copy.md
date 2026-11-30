@@ -14,7 +14,9 @@ Makes − 1 + drink
 ½ oz
 simple syrup
 8 mint leaves
-**Glass:** julep cup (or a rocks glass), packed with crushed ice
+**Glass:**
+julep cup
+(or a rocks glass), packed with crushed ice
 **Garnish:** a big bouquet of mint
 The official drink of the Kentucky Derby since the 1930s.
 But the Julep is LOTS older than the Derby.
@@ -29,7 +31,9 @@ Makes − 1 + drink
 ½ oz
 simple syrup
 8 mint leaves
-**Glass:** julep cup (or a rocks glass), packed with crushed ice
+**Glass:**
+julep cup
+(or a rocks glass), packed with crushed ice
 **Garnish:** a big bouquet of mint
 **Mint and syrup.** Add the mint leaves and simple syrup to a julep cup.
 **Muddle, gently.** Press the mint a few times, just enough to wake it up.
